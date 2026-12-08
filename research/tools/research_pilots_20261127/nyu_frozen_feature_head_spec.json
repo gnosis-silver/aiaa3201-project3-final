@@ -1,0 +1,22 @@
+{
+  "nyu-frozen-feature-head": {
+    "label_attempt": 1,
+    "label_draw": 0,
+    "training_images_per_fold": 24,
+    "training_points_per_image": 1024,
+    "scoring_points_per_image": 4096,
+    "encoder_blocks": [8, 11],
+    "hidden_width": 64,
+    "epochs": 12,
+    "images_per_update": 4,
+    "learning_rate": 0.002,
+    "gradient_clip": 1.0,
+    "baseline_prediction_tolerance_m": 0.00001,
+    "train_seed": 32011201,
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011202,
+    "distance_boundaries_m": [2.0, 4.0, 6.0],
+    "major_regression_absrel": 0.02,
+    "protocol": "Use the archived five scene-disjoint development folds and the exact 24-image, 1024-measurement draw used by the sparse-label LoRA study. Train a pointwise correction head on frozen UniDepthV2 encoder blocks 8 and 11. Compare a same-width low-dimensional control using RGB, pixel coordinates, and the 3x3 raw-depth neighborhood. Score both on the same 4096 preselected points for every held-out image and report scene-paired uncertainty. Never access the frozen 654-image test split."
+  }
+}

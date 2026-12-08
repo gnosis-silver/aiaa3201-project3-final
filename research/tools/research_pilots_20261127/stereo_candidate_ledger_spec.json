@@ -1,0 +1,10 @@
+{
+  "stereo-candidate-ledger": {
+    "tolerances_disparity_px": [1.0, 4.0],
+    "depth_tolerance_m": 0.05,
+    "budget_fractions": [0.01, 0.05],
+    "geometric_window_margin_px": 2,
+    "vote_disparity_radius_px": 1.0,
+    "vote_cost_weight": 0.01
+  }
+}

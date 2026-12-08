@@ -1,0 +1,19 @@
+{
+  "source": "NYU only; fixed before scoring iBims card placements",
+  "primary": {
+    "distance_m": 2,
+    "policy": "grid",
+    "method": "guided_idw"
+  },
+  "paired_controls": [
+    "grid/residual_idw",
+    "grid/depth_idw",
+    "grid/disk",
+    "grid/global_residual",
+    "uniform/disk",
+    "threshold/point",
+    "threshold/base",
+    "threshold/raw"
+  ],
+  "primary_evidence": "whole-card and unqueried net vs simple, equal group paired differences, foreground omissions, false occlusions; external counts all placed cards; report other distances. Same eligible readings, calibrated camera and noise."
+}

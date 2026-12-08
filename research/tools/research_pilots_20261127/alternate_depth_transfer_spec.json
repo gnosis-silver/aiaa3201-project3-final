@@ -1,0 +1,6 @@
+{
+  "alternate-depth-transfer": {
+    "anchor_stride": 8,
+    "min_anchors": 32
+  }
+}

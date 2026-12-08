@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-11-30",
+  "recommended_server": {
+    "gpu": "1x NVIDIA RTX A6000 48GB",
+    "image": "ubuntu-2204-nv570-cu124",
+    "batch_size": 4,
+    "gradient_accumulation": 1
+  },
+  "alternative_server": {
+    "gpu": "1x NVIDIA RTX 4090 24GB",
+    "image": "ubuntu-2204-nv570-cu124",
+    "batch_size": 2,
+    "gradient_accumulation": 2
+  },
+  "multi_gpu_recommended": false,
+  "training_data": {
+    "path": "data",
+    "frames": 1515,
+    "height": 462,
+    "width": 616,
+    "images_bytes": 1293470768,
+    "images_sha256": "398B06BEC5405CAB9C56786D52EB65D3B7B66DDE7D7AD3B1130E83353ECFA4A2",
+    "depths_bytes": 862313888,
+    "depths_sha256": "F2D8AAA20FFB0424851443A9887EE395553B0594A136DF94D22486CEA552CF95"
+  },
+  "checkpoint": {
+    "files": [
+      "config.json",
+      "model.safetensors",
+      "README.md"
+    ],
+    "model_sha256": "93705CB3295DD7476B44911B8A55F5215BF74E8D5ECCD27CECDB1B338270A648"
+  },
+  "smoke_test_local": {
+    "status": "PASS",
+    "trainable_parameters": 55296,
+    "total_parameters": 34239619,
+    "batch_size": 1,
+    "peak_vram_gb": 0.9666213989257812,
+    "adapter_reload_and_evaluation": "PASS"
+  }
+}

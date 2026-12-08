@@ -1,0 +1,9 @@
+{
+  "nyu-resolution-card": {
+    "fixed_depths_m": [2.0, 1.5, 3.0],
+    "fixed_reference_tie_m": 0.03,
+    "minimum_category_pixels": 12,
+    "bootstrap_seed": 32011128,
+    "bootstrap_repetitions": 4000
+  }
+}

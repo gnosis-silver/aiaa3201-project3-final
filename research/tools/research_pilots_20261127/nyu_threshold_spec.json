@@ -1,0 +1,14 @@
+{
+  "nyu-threshold": {
+    "distances_m": [2.0, 1.5, 3.0],
+    "primary_distance_m": 2.0,
+    "reference_tie_m": 0.03,
+    "near_margin_m": 0.50,
+    "coverages": [0.50, 0.65, 0.80, 0.90, 0.95, 1.0],
+    "primary_coverage": 0.80,
+    "disagreement_penalties": [0.0, 0.25, 0.5, 1.0, 2.0, 4.0],
+    "minimum_scored_per_scene": 32,
+    "bootstrap_seed": 32011130,
+    "bootstrap_repetitions": 4000
+  }
+}

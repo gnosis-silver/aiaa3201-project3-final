@@ -1,0 +1,20 @@
+{
+  "video-region-motion": {
+    "external_replay_attempt": 1,
+    "external_flow_attempt": 1,
+    "tum_input_attempt": 1,
+    "tum_model_attempt": 1,
+    "tum_truth_attempt": 2,
+    "rgb_canny_thresholds": [40, 100],
+    "rgb_edge_radius_px": 2,
+    "motion_thresholds_px": [0.5, 2.0],
+    "histogram_bins": 100000,
+    "minimum_external_clip_points": 1000,
+    "tum_size": 518,
+    "tum_lags": [1, 15],
+    "tum_depth_edge_relative": 0.10,
+    "tum_depth_edge_absolute_m": 0.05,
+    "tum_depth_edge_radius_px": 6,
+    "protocol": "Keep the previous external-video normalization, RGB resize, Farneback settings, and common mapping domain. In each later frame use a Canny edge band and three backward-flow speed bins. Partition both common and forward-backward checked pixels into the same six cells, then pool to clip quantiles. TUM uses the prior same-point tracks and fixed prefix fits. Mark a track near a valid sensor depth jump if either endpoint is in the six-pixel band. Compare same-point change against pose and sensor; read the optical-flow proxy on the identical flow-close points at each lag."
+  }
+}

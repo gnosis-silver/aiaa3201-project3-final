@@ -1,0 +1,10 @@
+{
+  "nyu-mirror-review": {
+    "source_attempt": 2,
+    "wall_normal_shifts_m": [-0.1, 0.0, 0.1],
+    "card_behind_wall_m": 0.25,
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 32011222,
+    "example_id": 922
+  }
+}

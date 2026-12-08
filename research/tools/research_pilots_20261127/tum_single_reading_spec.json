@@ -1,0 +1,11 @@
+{
+  "tum-single-reading": {
+    "strength_input_attempt": 1,
+    "primary_policy": "median_depth",
+    "anchor_frame": 0,
+    "audit_frame": 23,
+    "evaluation_bands": [[1, 8], [9, 16], [17, 23]],
+    "major_regression_absrel": 0.02,
+    "protocol": "Use the previously frozen TUM roster, native grid and reference mask. Choose the points using the existing Round 8 RGB and predicted-depth rule before examining a sensor reading. The median-prediction policy is primary. The lowest-risk and 2 m policies are separate one-reading trials. Select the strength with the lowest point AbsRel, breaking exact ties toward raw, or apply the measured-to-original ratio as a single multiplier. Use raw if the point has no valid reading. Freeze each intervention through every subsequent sampled frame. Report per-recording and equal-recording results, actual seconds, and large regressions. As a follow-up diagnostic, fit an optimal global multiplier using the entire first sensor frame and freeze it for later frames. Also report a best-per-frame reference-only global multiplier."
+  }
+}

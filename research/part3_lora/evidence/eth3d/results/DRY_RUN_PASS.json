@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "depth_gt_decoded": false,
+  "checks": [
+    {
+      "scene": "office",
+      "image_id": "DSC_0255",
+      "rgb_shape": [
+        512,
+        768,
+        3
+      ],
+      "base_shape": [
+        512,
+        768
+      ],
+      "lora_shape": [
+        512,
+        768
+      ],
+      "gate_shape": [
+        512,
+        768
+      ],
+      "selected_expert": "base",
+      "ood_ratio": 1.3330154517911759,
+      "gain_scores": {
+        "raw": -0.008007483618393343,
+        "center": -0.0017660819642850384
+      },
+      "finite": true
+    },
+    {
+      "scene": "pipes",
+      "image_id": "DSC_0647",
+      "rgb_shape": [
+        512,
+        768,
+        3
+      ],
+      "base_shape": [
+        512,
+        768
+      ],
+      "lora_shape": [
+        512,
+        768
+      ],
+      "gate_shape": [
+        512,
+        768
+      ],
+      "selected_expert": "base",
+      "ood_ratio": 1.4561782488449686,
+      "gain_scores": {
+        "raw": -0.027948500161407736,
+        "center": -0.0065514808642588695
+      },
+      "finite": true
+    },
+    {
+      "scene": "meadow",
+      "image_id": "DSC_6560",
+      "rgb_shape": [
+        512,
+        768,
+        3
+      ],
+      "base_shape": [
+        512,
+        768
+      ],
+      "lora_shape": [
+        512,
+        768
+      ],
+      "gate_shape": [
+        512,
+        768
+      ],
+      "selected_expert": "base",
+      "ood_ratio": 1.4330008710658932,
+      "gain_scores": {
+        "raw": -0.019893715212256753,
+        "center": -0.004667077581588816
+      },
+      "finite": true
+    }
+  ]
+}

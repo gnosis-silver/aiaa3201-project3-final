@@ -1,0 +1,29 @@
+\section{Cross-Domain LoRA and a Blind Test}
+
+We next test direct backbone adaptation. Rank-4 LoRA is inserted in DINOv2 attention \texttt{qkv} and \texttt{proj} layers~\citep{hu2022lora}. On the 399-frame development set, Raw LoRA lowers AbsRel from 24.235\% to 20.749\% and RMSE from 0.5084 m to 0.4233 m, but raises TUM \texttt{fr1/desk} from 9.498\% to 12.480\%. Rank reduction, harm penalties, trained scale anchors, and scale regularizers do not simultaneously preserve the Bonn gain and TUM safety.
+
+The principal failure is global metric-scale drift. Center-half first estimates the centre-region median log-scale offset $s$ between LoRA and Base, clips it to $[-0.3,0.3]$, aligns LoRA, and applies a 50\% geometric blend:
+\begin{equation}
+D_{\mathrm{Center}}=D_B\exp\!\left[\tfrac12\left(\log D_L-s-\log D_B\right)\right].
+\end{equation}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Cross-domain AbsRel (\%) under the same frozen adapters. Gate refers to a binary gate for Bonn/DIODE and v4 for ETH3D; these are different deployed variants.}
+\label{tab:lora}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Data & Base & Raw & Center & Gate \\
+\midrule
+Bonn (600) & 14.096 & \textbf{8.411} & 14.021 & 10.335 \\
+TUM desk (573) & 9.595 & 12.515 & \textbf{9.411} & -- \\
+DIODE (325) & 23.520 & 29.762 & \textbf{23.321} & 23.607 \\
+ETH3D (30) & 25.025 & \textbf{21.865} & 23.821 & 25.212 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Raw LoRA is a high-upside upper bound, but its effect direction changes by domain (Table~\ref{tab:lora}). Center-half is more stable but remains a tradeoff, not a universal winner.
+
+The ETH3D blind test freezes three scenes, ten views per scene, sparse laser reference, a 0.05--10 m valid range, and no temporal smoothing before any model--GT score is computed. Protocol SHA-256 is \texttt{03F11F8...65C8C2}. Base and v4 obtain scene-equal AbsRel 25.025\% and 25.212\%. The gate uses Base on 29 images; its only Raw selection, \texttt{office/DSC\_0242}, worsens from 8.241\% to 14.233\%, increasing office AbsRel by 0.561 points and RMSE by 0.01585 m. The predeclared safety criteria fail. We therefore retain Center-half as the fixed candidate and report the gate as a negative result.

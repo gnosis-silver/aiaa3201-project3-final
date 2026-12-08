@@ -1,0 +1,34 @@
+id,shape,appearance,note
+artroom1-T06,clear,possible_occlusion,Gray panel interrupts the rear dark edge
+artroom1-T16,uncertain,possible_texture,Window or reflection has overlapping dark transitions
+artroom1-T26,clear,possible_occlusion,Crate silhouette interrupts the wall or floor line
+bandsaw1-T05,clear,ambiguous,Vertical hanging mark meets the edge of the dark band
+bandsaw1-T14,uncertain,possible_texture,Printed or folded paper edge with nearby lettering
+bandsaw1-T23,clear,possible_occlusion,White board interrupts the rear trim
+chess1-T02,clear,possible_occlusion,Wooden box edge interrupts a vertical detail behind it
+chess1-T06,no,ambiguous,Proposed bar crosses the curved edge of a piece
+chess1-T10,clear,possible_occlusion,Wooden lip crosses the background seam
+curule1-T03,no,ambiguous,The marked point follows the corner of a recessed rectangle
+curule1-T09,clear,possible_occlusion,Slanted slat interrupts a background slat seam
+curule1-T14,clear,possible_occlusion,Orange edge interrupts the gray vertical seam
+ladder1-T06,clear,possible_occlusion,Ladder rail interrupts the darker rear structure
+ladder1-T16,uncertain,possible_texture,Low contrast pattern meets a colored scale with other details nearby
+ladder1-T26,uncertain,possible_occlusion,Two rails cross and there are two very close intersections
+octogons1-T04,uncertain,ambiguous,Neighboring corners and highlights make the two bar arms ambiguous
+octogons1-T12,clear,ambiguous,Paper edge terminates against a pale vertical seam
+octogons1-T19,no,possible_texture,Text and tape create a bend rather than a continuous bar
+pendulum1-T06,uncertain,ambiguous,Several edges converge at the chair and handrail
+pendulum1-T16,clear,possible_occlusion,Seat contour interrupts the slender stem behind it
+pendulum1-T26,uncertain,possible_occlusion,Faint wall or railing edge meets a narrow pole
+podium1-T04,uncertain,ambiguous,Overlapping thin mechanical edges obscure the arm
+podium1-T11,clear,possible_occlusion,Bag contour interrupts the vertical color boundary
+podium1-T17,uncertain,possible_occlusion,Panel and narrow post meet amid several close boundaries
+skates1-T04,clear,possible_occlusion,Leather flap edge masks a stitched boundary
+skates1-T10,clear,image_border,Black image fill truncates a diagonal tone boundary
+skates1-T16,uncertain,ambiguous,Strap and its shadow align with the marked arms
+skiboots1-T04,clear,possible_occlusion,Pale rack bar interrupts the rear marked surface
+skiboots1-T11,uncertain,ambiguous,Flexible laces cross and shadows create multiple edges
+skiboots1-T18,clear,possible_texture,Stitching ends near the rim of the same dark piece
+traproom1-T06,clear,possible_occlusion,Horizontal wooden trim interrupts the vertical joint
+traproom1-T16,clear,possible_occlusion,Pale pipe interrupts the silvery horizontal edge
+traproom1-T26,clear,possible_occlusion,Horizontal wooden edge interrupts a rear vertical transition

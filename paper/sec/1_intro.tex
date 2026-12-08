@@ -1,0 +1,15 @@
+\section{Introduction}
+
+A single RGB image observes a scene from one position. A stereo pair, a short video, or a second depth model can provide additional evidence, but each comes with a cost: extra matching, extra inference, extra measurements, or new geometry. The key question is therefore not simply which depth model is largest, but \emph{where should limited additional evidence be spent?}
+
+We organize the study around three failure modes: global metric-scale error, local surface and ordering error, and boundary/detail error. The first two parts establish the required baselines. Part I considers calibrated stereo and asks whether native-resolution matching can be restricted to a useful subregion. Part II evaluates a monocular metric model and compares frame-wise and video relative-depth models. Part III then performs controlled experiments with four forms of additional evidence: sparse range measurements, the fine detail of a second model, a second viewpoint, and native-resolution stereo rematching.
+
+Our main findings are:
+\begin{itemize}
+    \item For a fixed budget of 16 range measurements, concentrated sampling is effective for a single queried point, while a distributed grid is substantially better for repairing an entire virtual card. Gains and newly introduced foreground errors must both be reported.
+    \item DepthFM supplies real edge information rather than only stronger contrast. Under equal modified positions and edge-count budgets, borrowing its detail improves iBims recall from 33.63\% to 37.86\% with nearly unchanged precision.
+    \item Native-resolution local stereo rematching recovers more within-5-cm points at 28.4\% of full-rematch cost, but carries a centimetre long-tail tradeoff.
+    \item Rank-4 LoRA learns useful cross-domain depth corrections, but exhibits domain-dependent metric-scale drift. Center-half is the fixed candidate; a risk gate fails a frozen ETH3D blind test.
+\end{itemize}
+
+These results support an operation-centric view of depth evaluation: an extra source of evidence must target the quantity used by the downstream task, and average improvement must be considered together with worst-case safety.

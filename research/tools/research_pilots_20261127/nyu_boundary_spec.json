@@ -1,0 +1,33 @@
+{
+  "nyu-boundary-audit": {
+    "relative_edge_thresholds": [0.1, 0.2],
+    "band_radii_px": [1, 3, 6],
+    "main_radius_px": 3,
+    "edge_match_px": 2,
+    "rgb_jump": 0.08,
+    "flat_radius_px": 4,
+    "flat_max_depth_ratio": 1.05,
+    "bootstrap_seed": 32011131,
+    "bootstrap_repetitions": 5000
+  },
+  "nyu-boundary-card": {
+    "distances_m": [1.5, 2.0, 3.0],
+    "primary_distance_m": 2.0,
+    "area_budget_fraction": 0.1,
+    "bootstrap_seed": 32011132,
+    "bootstrap_repetitions": 5000
+  },
+  "nyu-boundary-blur": {
+    "scene_seed": 32011133,
+    "layout_count": 24,
+    "widths_px": [2, 4, 8],
+    "blur_sigma_px": [4, 8],
+    "near_m": 1.5,
+    "far_m": 3.5,
+    "card_m": 2.0,
+    "image_height": 192,
+    "image_width": 288,
+    "bootstrap_seed": 32011134,
+    "bootstrap_repetitions": 5000
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "stereo-hole-transfer": {
+    "seed": 32011215,
+    "neighbors": 6,
+    "max_targets_per_hole": 1200,
+    "max_radius_px": 36,
+    "same_depth_px": 1.5
+  }
+}

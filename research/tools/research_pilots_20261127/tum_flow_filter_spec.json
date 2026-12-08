@@ -1,0 +1,17 @@
+{
+  "tum-flow-filter": {
+    "replay_attempt": 1,
+    "score_attempt": 1,
+    "fit_stride": 3,
+    "fit_guard_gray": [5, 250],
+    "fit_minimum_samples": 128,
+    "fit_minimum_span_gray": 12,
+    "huber_minimum_gray": 2,
+    "huber_iterations": 6,
+    "local_window": 9,
+    "local_minimum_support": 0.60,
+    "local_minimum_std_gray": 3,
+    "native_local_correlation": 0.70,
+    "protocol": "Reuse the original and edited TUM flow endpoint candidates. All ranks use exactly the same in-bounds and forward-backward eligible candidates. Fit one positive affine grey transform from earlier RGB and the warped later RGB using unsaturated, cycle-consistent grid points disjoint from the archived scoring lattice. Also evaluate the zero-mean normalized correlation of their local warped patches and a cycle-only rank. Reference is used only for scoring. Compare fixed rules, the same number accepted as the fixed raw twenty-grey-level gate, and the longest ranked prefix under the same wrong-match budget as that gate. Use the raw grey rank under that wrong-match budget as the comparison. Pure reference-selected budgets are offline diagnostics. No rematching or depth inference."
+  }
+}

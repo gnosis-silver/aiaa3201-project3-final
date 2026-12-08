@@ -1,0 +1,11 @@
+{
+  "tum-flow-rematch": {
+    "filter_attempt": 1,
+    "contrast_window_px": 21,
+    "contrast_std_floor_gray": 8,
+    "output_std_gray": 36,
+    "motion_thresholds_px": [5, 15],
+    "min_stratum_points": 20,
+    "protocol": "On the same TUM frame pairs and every original geometry point, generate forward-backward Farneback candidates from raw images, brightness-mapped endpoint images, or images locally standardized independently. The global map is the prior input-only affine fit computed on first-pass raw correspondences. Use the same unnormalized observed images and local ZNCC rule to score all candidate fields. Compare raw correctness and same-point recovery/loss before filtering, then track correctness under the same absolute number of wrong outputs in each pair. Use the previous raw twenty-grey gate's wrong budget capped only by the smallest available number of wrong candidates. Keep the original unedited frame pair as a reference control. Report distinct strata for reference motion and for the previous clipping masks. Reference and clean endpoint are excluded from compensation and candidate selection."
+  }
+}

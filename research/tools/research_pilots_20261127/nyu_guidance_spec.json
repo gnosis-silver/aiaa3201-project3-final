@@ -1,0 +1,26 @@
+{
+  "nyu-guidance": {
+    "radius_px": 3,
+    "epsilon": 0.001,
+    "budget_fractions": [0.5, 1.0],
+    "edge_ratio": 1.10,
+    "weak_edge_ratio": 1.05,
+    "rgb_jump": 0.08,
+    "flat_radius_px": 4,
+    "flat_max_depth_ratio": 1.05,
+    "plain_exclusion_px": 3,
+    "minimum_links_per_scene": 32,
+    "bootstrap_seed": 32011129,
+    "bootstrap_repetitions": 4000,
+    "synthetic": {
+      "height": 64,
+      "width": 128,
+      "true_depth_m": 3.0,
+      "low_gray": 0.25,
+      "high_gray": 0.75,
+      "ramp_amplitudes_log": [0.06, 0.12, 0.24],
+      "ramp_widths_px": [3, 6, 10],
+      "texture_shifts_px": [-4, 0, 4]
+    }
+  }
+}

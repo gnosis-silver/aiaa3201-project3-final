@@ -1,0 +1,52 @@
+project:
+  name: AIAA3201 Project 3
+  part: 1
+  primary_stereo_algorithm: sgbm
+
+paths:
+  external_root: ../external
+  middlebury_data: ../external/data/middlebury/data/MiddEval3/trainingQ
+  middlebury_ground_truth: ../external/data/middlebury/ground_truth/MiddEval3/trainingQ
+  depth_anything_repo: ../external/repos/Depth-Anything-V2
+  depth_anything_checkpoint: ../external/checkpoints/depth_anything_v2_vits.pth
+  video: ../external/video/davis_rollercoaster.mp4
+  output_root: ../outputs/part1
+
+middlebury:
+  scenes: 15
+  split: trainingQ
+  disparity_fixed_point_scale: 16
+  depth_formula: focal_px * baseline_mm / (disparity + doffs) / 1000
+  sgbm:
+    min_disparity: 0
+    block_size: 5
+    disp12_max_diff: 1
+    uniqueness_ratio: 10
+    speckle_window_size: 100
+    speckle_range: 2
+    prefilter_cap: 63
+    mode: SGBM_3WAY
+  bm:
+    min_disparity: 0
+    block_size: 15
+    prefilter_cap: 31
+    texture_threshold: 10
+    uniqueness_ratio: 15
+    speckle_window_size: 100
+    speckle_range: 4
+
+frame_depth:
+  model: Depth Anything V2-Small
+  encoder: vits
+  checkpoint_name: depth_anything_v2_vits.pth
+  requested_first_n_frames: 100
+  input_size: 518
+  precision: fp32
+  quantity: relative depth
+  metric_scale_alignment: none
+  visualization:
+    scope: entire clip
+    method: global percentile
+    percentiles: [1, 99]
+    colormap: INFERNO
+    per_frame_normalization: false

@@ -1,0 +1,7 @@
+{
+  "tum-vda-short-positions": {
+    "replay_attempt": 1,
+    "scores_attempt": 1,
+    "protocol": "For each previously frozen real two- and eight-frame RGB input, separate a common shift of its contiguous position codes from preserving the original gaps with an origin of zero. Recover the unshifted contiguous and original-code treatments from the completed short-window comparison. Keep model, frames, actual count, crop, geometry, and conversion to inverse meters fixed. Verify signatures on the same 20 clips at both resolutions. This is a position intervention on the existing sample."
+  }
+}

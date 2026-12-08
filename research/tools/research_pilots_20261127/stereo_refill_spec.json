@@ -1,0 +1,14 @@
+{
+  "stereo-refill": {
+    "border_attempt": 1,
+    "control_attempt": 1,
+    "fractions": [0.25, 0.5, 0.75, 1.0],
+    "seed": 32011127,
+    "min_real_patch_pixels": 15,
+    "min_texture_std": 0.015,
+    "agreement_px": 1.0,
+    "bad_error_px": 3.0,
+    "visual_scene": ["trainQ", "Playtable"],
+    "protocol": "Lock the reflected SGBM estimates which passed a full real 5 by 5 footprint check and the extra left-right check. Pool candidates only on the remaining left-strip pixels, regardless of reference validity. Rank the unpadded column-dependent source by reverse residual, true-pixel patch correlation, or agreement with the independent local-cost aggregation, with common tie-breaking. Compare the two candidate sources at identical additions per scene. Also compare the fixed agreement gate to ordinary ranks at the same added count. Count missing reference and unconfirmed in-frame outputs separately. No reference is used in the ranks or budgets. Both previous benchmark panels are reused without retuning."
+  }
+}

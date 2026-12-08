@@ -1,0 +1,13 @@
+{
+  "tum-flow-chain": {
+    "rematch_attempt": 1,
+    "lag": 15,
+    "midpoint_offset": 7,
+    "large_motion_px": 15,
+    "minimum_points_for_group_mean": 20,
+    "step_roundtrip_px": 1.5,
+    "step_photo_gray": 20,
+    "long_roundtrip_px": 1.5,
+    "protocol": "Reuse the earliest certified 15-frame pair of each TUM clip. Freeze the start grid, terminal frame and reference geometry. Run direct, 7+8, and all one-frame Farneback steps, plus one-frame steps with the previously fixed contrast normalization. Propagate positions using continuous interpolation. Report raw in-frame outputs, survival under the old gate on every leg, and full-sequence round-trip separately. Use sensed nearer surfaces, projection and the original depth/pose checks to label intermediate support independently. Measure accumulated error against geometry over the interval and compare to a last-step restart at the true previous point only as a reference diagnostic."
+  }
+}

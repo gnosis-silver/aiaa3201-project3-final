@@ -1,0 +1,17 @@
+{
+  "stereo-metric": {
+    "border_attempt": 1,
+    "column_attempt": 1,
+    "refill_attempt": 3,
+    "retained_gate_fractions": [0.25, 0.5, 0.75, 1.0],
+    "depth_tolerance_cm": [2, 5, 10],
+    "headline_tolerance_cm": 5,
+    "distance_band_upper_m": [2, 4, 8, 16],
+    "predicted_depth_strata": 10,
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011141,
+    "tie_seed": 32011142,
+    "photo_batch_size": 16384,
+    "protocol": "Evaluate the previously frozen left strip. Preserve reference visibility masks and keep both cohorts at their existing working resolution. With the same candidate disparities, compare input-only left-right pixel consistency and its exact axial-depth conversion at the same output count before applying reference masks. Check a depth-only rank, equal depth-decile quotas, and real-window photo rank. The count of the old 1 px gate anchors the budget for each scene. Separately score locked values and old refills, uncertainty due to quarter-resolution reference sampling, and shared correspondence errors under zero left-right residual."
+  }
+}

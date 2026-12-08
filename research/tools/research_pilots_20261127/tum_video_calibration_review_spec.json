@@ -1,0 +1,6 @@
+{
+  "tum-video-calibration-review": {
+    "score_attempt": 1,
+    "protocol": "Use the two endpoint coefficient pairs in their recorded order, exchange their time assignment, or apply their mean to both endpoints. Keep both predictions, both references, and every evaluated trajectory identical. Replay the main recorded-order scores through the public calibration function and compute leave-one-recording-out means for raw, framewise, fixed-start, and causal-average results. Swapped and midpoint coefficients are offline attribution controls."
+  }
+}

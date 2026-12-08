@@ -1,0 +1,9 @@
+{
+  "tum-camera-refit": {
+    "transfer_attempt": 1,
+    "nyu_overlap_attempt": 1,
+    "samples_per_training_frame": 4096,
+    "sampling_seed": 32011139,
+    "protocol": "Freeze the same two NYUv2 camera-specific maps from the earlier comparison and evaluate them unchanged on TUM. For a separate diagnostic, fit the same scale and constrained curve on three TUM recordings and score the remaining recording, rotating through all four. Both camera modes get exactly the same training frames and reference pixels. Reuse the primary matched TUM scoring support."
+  }
+}

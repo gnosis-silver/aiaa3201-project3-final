@@ -1,0 +1,10 @@
+{
+  "stereo-surface-dense": {
+    "gate_attempt": 1,
+    "row_batch": 16,
+    "column_batch": 144,
+    "device": "cuda",
+    "cpu_threads": 2,
+    "examples": {"trainQ": "Pipes", "mobile2021": "ladder1"}
+  }
+}

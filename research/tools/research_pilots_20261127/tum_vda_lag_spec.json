@@ -1,0 +1,15 @@
+{
+  "tum-vda-lag": {
+    "short_attempt": 1,
+    "short_scores_attempt": 1,
+    "short_positions_attempt": 1,
+    "new_lags": [1, 5, 15],
+    "replay_lag": 25,
+    "input_sizes": [280, 518],
+    "primary_size": 518,
+    "early_start_max": 12,
+    "order_seed": 32011223,
+    "prior_score_tolerance": 0.0000002,
+    "protocol": "Keep all previously scored TUM geometry pairs at the three new lags, plus the original 25-frame pairs for numerical replay. On every pair use the same two RGB frames and replace only the position codes: contiguous from zero, contiguous from the source start, the source gap from zero, or the original source positions. Compare the cached full 32-frame predictions and zero change. Aggregate pairs within clip, clips within recording, and recordings equally. Report early and late starts separately. For comparing lag effects, use a separate intersection of all three lags at the exact same clip, start, and reference points. Reuse the two scale choices, the sensor and pose references, and the existing tight geometry thresholds. Reuse the exact same prediction when two rules prescribe the same codes. No threshold or position selection is fit on the new pairs."
+  }
+}

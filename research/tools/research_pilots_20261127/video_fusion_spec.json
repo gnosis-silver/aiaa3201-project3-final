@@ -1,0 +1,22 @@
+{
+  "video-shutter": {
+    "layouts": [9, 10, 11, 12, 13, 14],
+    "speed": 1.05,
+    "input_size": 280,
+    "probe_y": [60, 80],
+    "patch_radius": 2,
+    "selection": "Replay the informative shutter clip for both near-side orientations of every layout from the existing matched-cue experiment. Check the central RGB frame exactly with the archived cue run. Use the original shutter trajectory to label the newly visible board."
+  },
+  "video-fusion-truth": {
+    "shutter_attempt": 1,
+    "prefix_frames": 6,
+    "motion_point_stride_px": 6,
+    "minimum_anchor_span": 0.02,
+    "ema_weight": 0.50,
+    "ema_grid": [0.0, 0.05, 0.10, 0.15, 0.25, 0.35, 0.50, 0.65, 0.75, 0.85, 0.9],
+    "noise_matching_layouts": [0, 1, 2],
+    "reveal_max_frames": 8,
+    "reveal_dwell": 2,
+    "support": "Equality-check duplicate zoom appearances and count each unique RGB sequence once. Compare all four frozen outputs on the same projected material points. Choose a noise-matched simple EMA on zoom layouts 0–2 only and carry it forward. Use a single common raw prefix scale for all methods on each clip. Per-method scoring never updates the metric gauge."
+  }
+}

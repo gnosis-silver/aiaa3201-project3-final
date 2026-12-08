@@ -1,0 +1,11 @@
+{
+  "nyu-label-budget": {
+    "budgets": [12, 24, 48],
+    "views_per_scene": 4,
+    "repetitions": 12,
+    "training_pixels_per_image": 1024,
+    "seed": 32011128,
+    "harm_threshold_absrel": 0.02,
+    "protocol": "Keep all five existing scene-held-out development folds. Draw from the same eligible set of scenes with at least four labeled images. Share one anchor image per clustered scene across the two allocations. Use the remaining labels for other views of those scenes or one view from each of distinct new scenes. Compare the previously specified fixed multiplicative fit and monotone curve without changing their configuration. Use the same 1024 cached training labels from every selected image and all 4096 cached scoring samples from each held-out image. Report paired results across draws. Scoring weights scenes equally, with images averaged within scene. Full-training fits are a reference point for the same model families."
+  }
+}

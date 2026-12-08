@@ -1,0 +1,9 @@
+{
+  "tum-ruler-rgb": {
+    "ruler_attempt": 1,
+    "endpoint_tolerance_px": 1.5,
+    "surface_depth_gap_m": 0.10,
+    "surface_depth_gap_fraction": 0.08,
+    "protocol": "Use all static segments and all nine observation slots from the frozen ruler sample. Seed the two endpoints once. Chain consecutive Farneback steps on grayscale and locally normalized grayscale, using the inherited consistency and photometric gates on every original RGB step. Gate failures terminate runtime availability. Compare same-time latest and five-observation median lengths. Judge endpoint location and nearby sensor depth only after predicting the tracks. Use the same runtime-emitted or geometry-verified windows to compare RGB sampling with reference-position sampling. Report coverage over all frozen segments, including failures. Sensor depth at a misplaced endpoint is counted as a supported depth discrepancy only when the full bilinear footprint has continuous reference support."
+  }
+}

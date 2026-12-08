@@ -1,0 +1,11 @@
+{
+  "nyu-reference": {
+    "parent_attempt": 1,
+    "matching_depth_step_m": 0.25,
+    "minimum_points_per_side": 5,
+    "reference_difference_m": 0.05,
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011163,
+    "protocol": "Keep the five published NYUv2 LoRA fold predictions and their 4096 scoring pixels per image. Compare filled and projected sensor depth on identical valid support with distance bands defined by filled depth. Separately record sensor-defined bin membership. To compare measured and filled-only regions using filled depth, weight both sides by the minimum count within each 25 cm cell in the same image, requiring at least five points per side. Report the resulting support and equal-scene means of the per-image scores. Keep all models and fits fixed."
+  }
+}

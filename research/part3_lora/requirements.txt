@@ -1,0 +1,16 @@
+torch==2.4.1
+torchvision==0.19.1
+timm>=1.0.8
+numpy>=2.0.0
+opencv-python-headless>=4.10
+einops>=0.7.0
+h5py>=3.10.0
+huggingface-hub>=0.22.0
+imageio
+matplotlib
+pandas
+pillow>=10.2
+protobuf>=4.25.3
+scipy
+tqdm
+scikit-learn>=1.5

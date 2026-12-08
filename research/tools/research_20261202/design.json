@@ -1,0 +1,95 @@
+{
+  "mono": {
+    "crop_xyxy": [
+      41,
+      45,
+      601,
+      471
+    ],
+    "min_m": 0.5,
+    "max_m": 10,
+    "native_iBims": "positive public reference after invalid and transparency masks, same crop; report counts and scores including reference >10",
+    "camera": "UniDepthV2 RGB-only, learned intrinsics; physical iBims camera used for card projection only",
+    "scale": "median of per-image median sensor/raw on a fixed 8x8 stride of NYU development crop, leave fold out on NYU; all development for external",
+    "bands": [
+      2,
+      4
+    ],
+    "groups_ibims": "filename scene category; not guaranteed independent sites",
+    "identity": "positive pre-upper-clip strict mapping; floor 0.001 m before division; compare all outputs with identical 10 m cap"
+  },
+  "card": {
+    "development_followup": "Before external card scoring, add 4 by 4 cell centers, minimum spacing 6 px, uncapped inverse-square-distance interpolation of measured depth and of depth residuals, a median residual everywhere, and RGB/relative-depth guided residual IDW (24 RGB levels, 0.08 log depth). Select primary on NYU and freeze. These are separate from the initial 12-pixel-radius comparison.",
+    "radius": 12,
+    "rgb_max_channel": 28,
+    "log_depth_span": 0.07,
+    "oracle_log_depth_span": 0.04,
+    "budget": 16,
+    "sigma_m": 0.03,
+    "seed": 32011207,
+    "target_net_of_original_errors": 0.1,
+    "primary_m": 2,
+    "design": "nearest available query cost in circular footprint, radial additive depth residual. Surface masks require a four-connected path within seed RGB and depth tolerances. A queried depth is available whenever the sensor is valid, even within the score-only tie band. Same noise for all policies. Exact ties by query order. Include zero-error placements. Oracle diagnostic reference-depth-connected proxy, same updates. Upper bound independently counts baseline errors reachable in a disk around any valid reading."
+  },
+  "stereo": {
+    "external_scale": 4,
+    "min_working_z_m": 0.4,
+    "rule": "adopt if native-channel mean-centered 5x5 patch residual of fine is no worse than coarse + 1 intensity unit. Compare a 5x5 coarse neighborhood disparity-span veto separately. Rule is fixed before external scoring.",
+    "cost_slack": 1,
+    "window_native": 21,
+    "context": 32,
+    "support": "quarter grid at native offset 1, original output preserved; separate new fine-only positions",
+    "external_group": "delivery_area, electro, forest, playground, terrains, indoor-names and lakeside etc grouped by shared location suffix families; uncertain distinct scenes stay named",
+    "fold": "odd/even position in alphabetic Middlebury ordering; rule coefficients fixed without labels"
+  },
+  "video": {
+    "geometry_check": "Set the four reference columns to 76, 138, 200, 260 for all held-out layouts. The native checks require every sampling profile to stay inside the image and separate from adjacent strips across 32 frames; motion, slopes, widths, textures and contrast remain varied.",
+    "size": 280,
+    "window": 4,
+    "holdout_indices": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "holdout_steps": [
+      0.006,
+      0.016,
+      0.022,
+      0.009
+    ],
+    "holdout_contrast": [
+      0.34,
+      0.56,
+      0.76,
+      0.4
+    ],
+    "holdout_widths": [
+      1.1,
+      1.9,
+      3.2,
+      4.7
+    ],
+    "targets": [
+      9,
+      14,
+      18,
+      23
+    ],
+    "reveal_targets": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "design": "score dense ordered VDA sequence. Causal donors previous 1..4 frames. Oracle detects same object at a visible donor, and section-wise union recorded separately. Compare immediate backward Farneback warp vs RGB photometric/round-trip filtered multi-donor foreground residual transfer along similar nearby colors; same multi-donor unfiltered comparator. No geometry/true labels at inference. Report rod, paint, covered frames, reveal delay."
+  }
+}

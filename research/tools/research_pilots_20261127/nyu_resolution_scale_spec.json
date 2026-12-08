@@ -1,0 +1,13 @@
+{
+  "nyu-resolution-scale": {
+    "precision_attempt": 1,
+    "flat_window_px": 3,
+    "flat_depth_ratio": 1.1,
+    "flat_min_fraction": 0.1,
+    "inference_seed": 32011352,
+    "bootstrap_seed": 32011353,
+    "bootstrap_repetitions": 4000,
+    "large_regression_absrel": 0.02,
+    "protocol": "Freeze the median across the previous 80 scenes of the per-image mean log depth ratio from the larger prediction to the default prediction. Score one image in each remaining development scene, using the verified same-checkpoint, automatic-camera, FP16 default and level-7 calls. Compare the unmodified predictions, a single larger call with the frozen factor, a per-image factor from the two outputs on the fixed crop, and a per-image factor limited to pixels with low local depth variation in both outputs. Fit all new factors from predictions only. Include the previously established outer-fold calibration of the default output as a comparison. Evaluate course scores, scale-invariant signed boundary detection before clipping, and metre-valued jumps on adjacent pixel pairs with support from both references."
+  }
+}

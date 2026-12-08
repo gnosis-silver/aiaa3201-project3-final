@@ -1,0 +1,24 @@
+{
+  "stereo-view-controls": {
+    "seed": 32011210,
+    "layouts": 6,
+    "shape": [
+      224,
+      448
+    ],
+    "z_m": [
+      4,
+      2
+    ],
+    "focal_px": 400,
+    "baseline_m": 0.12,
+    "velocity_m_s": 0.4,
+    "search_px": 32,
+    "timing_ms": [
+      0,
+      8,
+      16,
+      32
+    ]
+  }
+}

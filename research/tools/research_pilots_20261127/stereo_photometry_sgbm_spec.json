@@ -1,0 +1,6 @@
+{
+  "stereo-photometry-sgbm": {
+    "quantiles": [0.10, 0.25, 0.50, 0.75, 0.90],
+    "protocol": "Replay the archived trainQ SGBM and its explicit left-right check on the same scoring pixels as the local search. Fit one global gain and offset from right and left intensity quantiles using the two incoming images. Apply that transform to only the right image. The alternate right photographs use their original left image and exact common reference. The remaining original trainQ pairs measure the effects of global compensation with the original right images."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "tum-edge-sampling": {
+    "regional_attempt": 2,
+    "truth_attempt": 2,
+    "input_attempt": 1,
+    "model_attempt": 1,
+    "input_size": 518,
+    "edge_absolute_m": 0.05,
+    "edge_relative": 0.10,
+    "cross_edge_stride": 2,
+    "minimum_same_side_weight": 0.60,
+    "strict_same_side_weight": 0.75,
+    "protocol": "Freeze the preceding 262 TUM frame pairs, pose and flow endpoints, predictions, and fits. Count valid, missing, and measured step events at the four positively weighted sampling taps. Compare bilinear, nearest pixel and weights renormalized on metric-reference-compatible taps. Replay the legacy pose points and the legacy flow-close points. On the same frame pairs project a denser lattice of locally continuous source points. Retain only crossings or missing taps with at least two adjacent agreeing target taps, majority agreeing weight, and a sensor-checked reverse projection. Compare all methods on the same accepted points and include the 0.75-weight subset. Target point truth comes from the source measurement and pose. Four-tap sensor readings select the diagnostic sampler only."
+  }
+}

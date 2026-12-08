@@ -1,0 +1,42 @@
+{
+  "video": {
+    "frame_count": 70,
+    "source_fps": 24,
+    "grid_width_height": [640, 360],
+    "lags": [1, 5, 20],
+    "chain_regions_source_pixels": [
+      {"name": "car", "start": 6, "end": 17, "box_xyxy": [332, 149, 422, 181]},
+      {"name": "steel_brace", "start": 17, "end": 52, "box_xyxy": [470, 272, 630, 415]},
+      {"name": "rail_crossing", "start": 33, "end": 43, "box_xyxy": [323, 145, 409, 221]}
+    ],
+    "rod_sections_source_pixels": [
+      [35, 394, 174], [36, 389, 174], [37, 381, 174],
+      [35, 389, 241], [36, 384, 241], [37, 377, 241]
+    ],
+    "region_selection": "Source RGB only, before reading cached depth values. Rectangles seed RGB tracks and do not provide metric depth truth.",
+    "visibility": "Two prior RGB-only occlusion annotations, preserving the uncertainty windows."
+  },
+  "nyu": {
+    "development_python_ids": [
+      457, 495, 402, 129, 251, 48, 307, 684, 1035, 943,
+      674, 1315, 414, 22, 365, 342, 1239, 1112, 303, 607
+    ],
+    "selection": "Three historical examples plus 17 seeded one-per-scene development images. Boxes identified from RGB before scoring.",
+    "boxes_xyxy": {
+      "457": {"opening": [163, 113, 329, 255], "table": [277, 326, 411, 386]},
+      "402": {"open_arch": [180, 117, 233, 149], "plain_wall": [383, 73, 492, 128], "rail_at_arch": [170, 180, 267, 271]},
+      "495": {"narrow_handles": [322, 179, 365, 367], "wall": [237, 238, 317, 283]}
+    },
+    "boundary_log_jump": 0.09531018,
+    "boundary_radius_px": 3,
+    "same_pred_log_bin_ratio": 1.05,
+    "opposite_relative_error_threshold": 0.10
+  },
+  "stereo": {
+    "illustrations": ["Adirondack", "Teddy"],
+    "left_strip_policy": "Matcher numDisparities columns, rounded per scene to a multiple of 16.",
+    "padding": ["none", "constant_zero", "reflect101"],
+    "explicit_lr_threshold_px": 1.0,
+    "correctness_threshold_px": 1.0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "tum-shared-frames": {
+    "sequences": ["freiburg1_xyz", "freiburg1_desk", "freiburg3_structure_texture_near"],
+    "input_attempt": 1,
+    "paired_frames_per_sequence": 24,
+    "depth_ranges_m": {"partner": [0.001, 10.0], "earlier": [0.5, 5.0]},
+    "depth_boundaries_m": [2.0, 4.0],
+    "minimum_band_pixels": 400,
+    "large_frame_change_absrel": 0.02,
+    "examples": {"freiburg1_desk": "worsened", "freiburg3_structure_texture_near": "improved"},
+    "surface_window_px": 5,
+    "surface_span_relative": 0.05,
+    "surface_span_min_m": 0.03,
+    "bootstrap_repetitions": 4000,
+    "bootstrap_seed": 32011139
+  }
+}

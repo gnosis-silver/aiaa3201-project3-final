@@ -1,0 +1,21 @@
+{
+  "stereo-photometry": {
+    "trainq_scenes": ["Adirondack", "ArtL", "Jadeplant", "Motorcycle", "Piano", "Pipes", "Playroom", "Playtable", "Recycle", "Shelves", "Teddy", "Vintage"],
+    "mobile_scenes": ["artroom1", "bandsaw1", "chess1", "curule1", "ladder1", "octogons1", "pendulum1", "podium1", "skates1", "skiboots1", "traproom1"],
+    "real_pairs": {"Motorcycle": "MotorcycleE", "Piano": "PianoL"},
+    "mobile_scale": 4,
+    "mobile_core_span_native_px": 6,
+    "mobile_right_tolerance_native_px": 2.0,
+    "windows": [5, 7],
+    "minimum_patch_variance": 1e-12,
+    "affine_gain": 1.45,
+    "affine_offset": 0.04,
+    "gamma_power": 1.8,
+    "shade_minimum_gain": 0.55,
+    "clipped_patch_fraction": 0.25,
+    "lr_tolerance_px": 1,
+    "correct_tolerance_px": 1.0,
+    "seed": 32011203,
+    "protocol": "Factorial local integer-disparity search with mean absolute gray difference and zero-mean normalized cross-correlation at 5x5 and 7x7. The real 7x7 footprint fixes the same geometric candidates for both windows. The same cost at each pair of patches supplies both directions, followed by a fixed 1 px left-right check. Keep one unmodified pair per trainQ family and confirm the synthetic manipulations on the 11 already registered Mobile 2021 scenes. For real alternate right views, require equality of left pixels, calibration, reference disparity and visibility labels. Score all reference positions in the common non-occluded footprint before examining predictions. Equal-coverage diagnostics rank reciprocal peak gaps on that fixed scoring domain. The floating-point gain control and its clipped copy differ only by the removed highlight detail."
+  }
+}

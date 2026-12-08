@@ -1,0 +1,12 @@
+{
+  "application-repair-budget": {
+    "card_distances_m": [1.5, 2.0, 3.0],
+    "near_gate_m": 0.30,
+    "endpoint_offsets_xy": [[[-18,0],[18,0]],[[0,-12],[0,12]]],
+    "relative_error_tolerance": 0.008,
+    "depth_tolerance_m": 0.20,
+    "minimum_card_support": 50,
+    "bootstrap_seed": 32011202,
+    "bootstrap_repetitions": 4000
+  }
+}

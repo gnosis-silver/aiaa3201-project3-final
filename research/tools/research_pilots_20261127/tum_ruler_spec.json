@@ -1,0 +1,18 @@
+{
+  "tum-ruler": {
+    "rgbd_attempt": 1,
+    "prediction_attempt": 3,
+    "frame_indices": [6, 9, 12, 15, 18, 21, 24, 27, 30],
+    "seed_grid_stride_px": 10,
+    "source_minimum_pixel_span": 15,
+    "reference_length_m": [0.10, 0.60],
+    "lateral_max_axial_fraction": 0.30,
+    "axial_min_axial_fraction": 0.65,
+    "reference_agreement_m": 0.02,
+    "reference_agreement_fraction": 0.05,
+    "maximum_pairs_per_clip_and_orientation": 40,
+    "seed": 32011343,
+    "causal_observations": 5,
+    "large_error_cm": 5.0
+  }
+}

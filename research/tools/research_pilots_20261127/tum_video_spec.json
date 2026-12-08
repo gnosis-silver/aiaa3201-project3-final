@@ -1,0 +1,36 @@
+{
+  "tum-video-inputs": {
+    "maximum_rgb_depth_skew_s": 0.022,
+    "expected_clips": 21,
+    "expected_frames_per_clip": 32
+  },
+  "tum-video-models": {
+    "input_attempt": 1,
+    "input_sizes": [280, 518]
+  },
+  "tum-video-truth": {
+    "input_attempt": 1,
+    "model_attempt": 1,
+    "prefix_frames": 6,
+    "fit_stride": 5,
+    "track_stride": 5,
+    "checker_cell_px": 32,
+    "checker_margin_px": 4,
+    "scoring_start_stride": 3,
+    "lags": [1, 5, 15, 25],
+    "minimum_points_per_pair": 30,
+    "sensor_range_m": [0.45, 6.0],
+    "support_window_px": 5,
+    "support_absolute_span_m": 0.035,
+    "support_relative_span": 0.04,
+    "pair_depth_absolute_tolerance_m": 0.035,
+    "pair_depth_relative_tolerance": 0.025,
+    "backprojection_tolerance_px": 1.0,
+    "near_far_quantile": 0.25,
+    "near_far_minimum_initial_contrast_per_m": 0.025,
+    "minimum_direction_signal_per_m": 0.01,
+    "flow_agreement_px": 1.5,
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011146
+  }
+}

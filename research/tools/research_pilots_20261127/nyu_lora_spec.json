@@ -1,0 +1,26 @@
+{
+  "nyu-lora": {
+    "label_attempt": 1,
+    "label_draw": 0,
+    "training_images_per_fold": 24,
+    "training_points_per_image": 1024,
+    "scoring_points_per_image": 4096,
+    "layer": "pixel_decoder.depth_layer.depth_mlp.2.1",
+    "rank": 4,
+    "alpha": 4,
+    "epochs": 12,
+    "images_per_update": 4,
+    "learning_rate": 0.002,
+    "gradient_clip": 1.0,
+    "initial_gradient_scale": 1024.0,
+    "train_seed": 32011161,
+    "repeat_fold": 0,
+    "baseline_prediction_tolerance_m": 0.00001,
+    "repeat_score_tolerance_absrel": 0.00020,
+    "major_regression_absrel": 0.02,
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011162,
+    "distance_boundaries_m": [2.0, 4.0, 6.0],
+    "protocol": "Use the already archived one-image-per-scene draw 0 for each development fold. Use the same first 1024 cached NYUv2 filled-depth labels per image for the LoRA adapter and the scale/curve fits. Score all 4096 preselected valid pixels per held-out image, pool images within scene, and report the fixed fold-specific strict003 as a reference with its original larger training set. Prefer final-epoch weights set before evaluation. Reproduce fold 0 with an independently reset adapter and same seeds. Use original RGB preprocessing, geometry and automatic camera inference for both raw and adapted predictions."
+  }
+}

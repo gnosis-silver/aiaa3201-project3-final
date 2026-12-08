@@ -1,0 +1,18 @@
+{
+  "camera-overlap": {
+    "fit_scenes": 40,
+    "score_scenes": 80,
+    "sampling_seed": 32011127,
+    "pixels_per_fit_image": 4096,
+    "bootstrap_repetitions": 6000,
+    "harm_threshold_absrel": 0.02,
+    "curve": {
+      "knots": [0, 0.75, 1.5, 2.5, 4, 6, 10, 20],
+      "tolerance": 0.03,
+      "smooth": 0.003,
+      "mse_weight": 0.015
+    },
+    "selection": "Use the existing fold-interleaving sampler. Exclude the original 20 and 24 camera-pilot scene groups. Reserve 40 scene groups for fitting and 80 other groups for scoring, one official development image per group.",
+    "evaluation": "Use the official fixed NYUv2 crop and filled depth mask. Reproduce the current RGB-only calibration with the stored scene-held-out models. Refit only the simple scalar and fixed monotone-curve families with identical budget and coordinates for both camera modes. No official test images."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "tum-camera-matched-nyu": {
+    "nyu_overlap_attempt": 1,
+    "tum_transfer_attempt": 1,
+    "protocol": "Rescore the 80 previously held-out NYU camera scenes on the identical TUM crop, direct-depth ranges, and smooth-pixel criterion. Preserve the NYU outer-fold strict map; use the same fixed 40-scene NYU curves and scales as in the cross-dataset comparisons."
+  }
+}

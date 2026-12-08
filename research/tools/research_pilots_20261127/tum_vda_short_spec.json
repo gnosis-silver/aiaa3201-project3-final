@@ -1,0 +1,15 @@
+{
+  "tum-vda-short": {
+    "neighbor_attempt": 1,
+    "neighbor_scores_attempt": 1,
+    "input_sizes": [280, 518],
+    "main_input_size": 518,
+    "order_seed": 32011218,
+    "positions": [2, 8, 32],
+    "previous_max_difference": 0.000001,
+    "protocol": "Replay the same 20 cached TUM windows. Preserve source frames 6 and 31 as the two targets. Supply the two targets directly, eight uniformly spaced real frames from 6 to 31, or all 32 original frames. At length two and eight, keep RGB and the actual input count fixed and separately gather the checkpoint's original temporal position embeddings at the source indices. Restore the embeddings after the call. Reuse previous geometry, two-image padded controls and calibration rules. Benchmark synchronized GPU forward time after warming each input shape, with only the actual window on device. Record peak PyTorch allocation including resident weights and inputs. Run no updates to the checkpoint."
+  },
+  "tum-vda-short-scores": {
+    "replay_attempt": 1
+  }
+}

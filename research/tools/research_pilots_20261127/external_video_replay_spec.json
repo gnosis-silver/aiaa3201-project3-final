@@ -1,0 +1,15 @@
+{
+  "external-video-replay": {
+    "model_input_size": 308,
+    "vda_rgb_max_side": 720,
+    "scoring_max_side": 320,
+    "upstream_check_frames": 48
+  },
+  "external-video-flow": {
+    "replay_attempt": 1,
+    "forward_backward_tolerance_px": 1.5,
+    "fast_motion_quantile": 0.75,
+    "minimum_motion_px": 0.5,
+    "released_sample_bins": 10000
+  }
+}

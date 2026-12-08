@@ -1,0 +1,13 @@
+{
+  "stereo-metric-resolution": {
+    "metric_attempt": 1,
+    "border_attempt": 1,
+    "native_windows_px": [5, 21],
+    "primary_native_window_px": 21,
+    "depth_tolerance_cm": [2, 5, 10],
+    "distance_band_upper_m": [2, 4, 8, 16],
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011143,
+    "protocol": "For each of the existing Middlebury 2021 pairs, replay reflected SGBM at the native image size, with the same apparent disparity range and left-right tolerance. Scale disparity-based and area-based speckle/consistency parameters to the native grid. Use two fixed support-window sizes. Sample the native output at the original quarter-grid reference pixel, no interpolation of disparity support. Compare on common output locations and on the full left strip, then quantize the native prediction to the quarter grid's disparity precision without rerunning matching. Use the same frozen reference and visibility support throughout."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "video-alignment-gates": {
+    "lags": [
+      1,
+      15
+    ],
+    "gating_fraction": 0.5,
+    "ridge": 0.015,
+    "minimum_range_fraction": 0.02,
+    "history_weight": 0.35,
+    "flow_tolerance_px": 1.5,
+    "seed": 32011212
+  }
+}

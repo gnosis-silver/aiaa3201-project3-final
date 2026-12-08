@@ -1,0 +1,216 @@
+{
+  "status": "FINAL",
+  "protocol_sha256": "03F11F8376872FBA1C91B400FAA7D0089D90175DA939939A6E23F3C06865C8C2",
+  "frames": 30,
+  "scenes": [
+    "office",
+    "pipes",
+    "meadow"
+  ],
+  "test_design": {
+    "external": true,
+    "scene_equal": true,
+    "independent_images": true,
+    "temporal_smoothing": false,
+    "gate_evaluation_window": 1,
+    "gate_state_reset_per_image": true,
+    "reason": "ETH3D views are independent photographs; their file order does not define video time"
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "elapsed_seconds": 16.41583260000334,
+  "peak_vram_gb": 0.4822826385498047,
+  "gate_config": {
+    "window": 11,
+    "evaluation_window": 1,
+    "quantile": "q10",
+    "margin": 0.001,
+    "ood_cut": 1.0
+  },
+  "scene_equal": {
+    "base": {
+      "AbsRel": 0.2502466090858171,
+      "RMSE": 1.1065252611310321,
+      "MAE": 0.9685698586065442,
+      "delta1": 0.6369393012142288,
+      "signed_bias": 0.17413126259553635
+    },
+    "raw_lora": {
+      "AbsRel": 0.21864804153561457,
+      "RMSE": 0.9854113002956458,
+      "MAE": 0.8116639640405555,
+      "delta1": 0.7275116885073803,
+      "signed_bias": 0.18322920059036085
+    },
+    "center_half": {
+      "AbsRel": 0.2382058461011398,
+      "RMSE": 1.06033861667327,
+      "MAE": 0.9250793068825568,
+      "delta1": 0.641806585287552,
+      "signed_bias": 0.17413170219472876
+    },
+    "gate": {
+      "AbsRel": 0.25211536785626604,
+      "RMSE": 1.1118091647810118,
+      "MAE": 0.9728658576182663,
+      "delta1": 0.6351632149860701,
+      "signed_bias": 0.18056933928193528
+    }
+  },
+  "per_scene": {
+    "office": {
+      "base": {
+        "frames": 10,
+        "pixels": 3262229,
+        "AbsRel": 0.10887843109267548,
+        "RMSE": 0.25086877261973983,
+        "MAE": 0.19871280058012972,
+        "delta1": 0.9205365411195842,
+        "signed_bias": -0.10139947225030399
+      },
+      "raw_lora": {
+        "frames": 10,
+        "pixels": 3262229,
+        "AbsRel": 0.12494162599480114,
+        "RMSE": 0.30091643776812443,
+        "MAE": 0.247612312233856,
+        "delta1": 0.9580081594517124,
+        "signed_bias": 0.05926302711027606
+      },
+      "center_half": {
+        "frames": 10,
+        "pixels": 3262229,
+        "AbsRel": 0.09352091152126647,
+        "RMSE": 0.23371649086198676,
+        "MAE": 0.1736330044829905,
+        "delta1": 0.9400992388946331,
+        "signed_bias": -0.0850244905954704
+      },
+      "gate": {
+        "frames": 10,
+        "pixels": 3262229,
+        "AbsRel": 0.11448470740402236,
+        "RMSE": 0.2667204835696784,
+        "MAE": 0.21160079761529563,
+        "delta1": 0.915208282435108,
+        "signed_bias": -0.08208524219110719
+      }
+    },
+    "pipes": {
+      "base": {
+        "frames": 10,
+        "pixels": 3037660,
+        "AbsRel": 0.1829617163311276,
+        "RMSE": 0.5983614426675091,
+        "MAE": 0.4533316306757535,
+        "delta1": 0.6902289920530935,
+        "signed_bias": 0.1650249332535058
+      },
+      "raw_lora": {
+        "frames": 10,
+        "pixels": 3037660,
+        "AbsRel": 0.16417519224780425,
+        "RMSE": 0.5310846636278207,
+        "MAE": 0.3941328402788345,
+        "delta1": 0.7835682729469394,
+        "signed_bias": 0.13135866249211817
+      },
+      "center_half": {
+        "frames": 10,
+        "pixels": 3037660,
+        "AbsRel": 0.18891788294061249,
+        "RMSE": 0.6023656289258668,
+        "MAE": 0.46399874022641474,
+        "delta1": 0.6692621952423905,
+        "signed_bias": 0.1754221048841781
+      },
+      "gate": {
+        "frames": 10,
+        "pixels": 3037660,
+        "AbsRel": 0.1829617163311276,
+        "RMSE": 0.5983614426675091,
+        "MAE": 0.4533316306757535,
+        "delta1": 0.6902289920530935,
+        "signed_bias": 0.1650249332535058
+      }
+    },
+    "meadow": {
+      "base": {
+        "frames": 10,
+        "pixels": 1380549,
+        "AbsRel": 0.4588996798336482,
+        "RMSE": 2.4703455681058473,
+        "MAE": 2.2536651445637497,
+        "delta1": 0.30005237047000866,
+        "signed_bias": 0.45876832678340723
+      },
+      "raw_lora": {
+        "frames": 10,
+        "pixels": 1380549,
+        "AbsRel": 0.3668273063642383,
+        "RMSE": 2.1242327994909926,
+        "MAE": 1.7932467396089757,
+        "delta1": 0.44095863312348926,
+        "signed_bias": 0.3590659121686883
+      },
+      "center_half": {
+        "frames": 10,
+        "pixels": 1380549,
+        "AbsRel": 0.43217874384154037,
+        "RMSE": 2.3449337302319564,
+        "MAE": 2.137606175938265,
+        "delta1": 0.31605832172563236,
+        "signed_bias": 0.4319974922954787
+      },
+      "gate": {
+        "frames": 10,
+        "pixels": 1380549,
+        "AbsRel": 0.4588996798336482,
+        "RMSE": 2.4703455681058473,
+        "MAE": 2.2536651445637497,
+        "delta1": 0.30005237047000866,
+        "signed_bias": 0.45876832678340723
+      }
+    }
+  },
+  "selection_counts": {
+    "office": {
+      "base": 9,
+      "center": 0,
+      "raw": 1
+    },
+    "pipes": {
+      "base": 10,
+      "center": 0,
+      "raw": 0
+    },
+    "meadow": {
+      "base": 10,
+      "center": 0,
+      "raw": 0
+    }
+  },
+  "criteria": {
+    "gate_absrel_improvement_pp": -0.18687587704489528,
+    "gate_absrel_improvement_at_least_0_10pp": false,
+    "absrel_changes_pp": {
+      "office": 0.5606276311346886,
+      "pipes": 0.0,
+      "meadow": 0.0
+    },
+    "rmse_changes_m": {
+      "office": 0.01585171094993859,
+      "pipes": 0.0,
+      "meadow": 0.0
+    },
+    "delta1_changes_pp": {
+      "office": -0.5328258684476173,
+      "pipes": 0.0,
+      "meadow": 0.0
+    },
+    "no_scene_absrel_degradation_above_0_25pp": false,
+    "no_scene_rmse_degradation_above_0_005m": false,
+    "no_scene_delta1_degradation_above_1pp": true,
+    "overall_pass": false
+  }
+}

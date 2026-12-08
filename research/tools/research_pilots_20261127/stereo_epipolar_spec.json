@@ -1,0 +1,28 @@
+{
+  "stereo-epipolar": {
+    "conditions": {
+      "original": [0, 0],
+      "half_pixel": [0.5, 0],
+      "one_pixel": [1, 0],
+      "two_pixels": [2, 0],
+      "spatially_varying": [0, 2]
+    },
+    "local_conditions": ["original", "two_pixels", "spatially_varying"],
+    "local_scenes": ["Adirondack", "Piano", "Pipes", "Teddy", "artroom1", "bandsaw1", "chess1", "ladder1"],
+    "patch_window": 7,
+    "vertical_search_px": 2,
+    "vertical_guard_px": 10,
+    "descriptor_ratio": 0.75,
+    "features": 2500,
+    "minimum_matches": 16,
+    "maximum_keypoint_offset_px": 6.0,
+    "fit_huber_px": 0.4,
+    "minimum_feature_width_fraction": 0.45,
+    "feature_fit_iterations": 6,
+    "disparity_boundary_px": 1.0,
+    "repeat_correlation": 0.75,
+    "repeat_texture_std": 0.02,
+    "repeat_offsets_px": [4, 8, 12],
+    "protocol": "Reuse the fixed trainQ and mobile roster from stereo photometry. Inject a known vertical shift only into the right grayscale image, with a constant or column-dependent profile. Keep a common real interior for single-row search, SIFT-based global and column-linear compensation, and known-shift restoration. Integer known restoration must reproduce the original input on the matching crop; fractional warps retain interpolation loss. Use strict common visibility, depth-boundary and texture-repeat subgroups, and count spurious outputs at sites whose true right correspondence is outside the view. On an advance-specified eight-scene subset, compare bidirectional 7x7 ZNCC with the same horizontal candidates and either one row or five rows. Real inputs keep any native rectification error. No reference images or disparity are used to fit the image-only compensation."
+  }
+}

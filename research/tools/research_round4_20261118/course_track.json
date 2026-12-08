@@ -1,0 +1,51 @@
+{
+  "source_video": "sources/repositories/video-depth-anything/assets/example_videos/davis_rollercoaster.mp4",
+  "source_sha256": "7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8",
+  "source_size": [960, 540],
+  "frames": 70,
+  "fps": 24,
+  "annotation_method": "One reviewer used decoded RGB and frame-aligned zooms only. Visible coordinates were read from RGB. Hidden and uncertain coordinates are approximate estimates of the same fitting, checked against its path before and after the post. The two tracks share one train, structure and camera move.",
+  "unassessed": "The remainder of the clip has repeated seat shapes, other rails, and out-of-view or unconfirmed points. Those frames are not known visible or hidden control frames.",
+  "tracks": [
+    {
+      "name": "leading_green_fitting",
+      "target": "Green lower fitting at the leading end of the foremost visible carriage, above the orange rail",
+      "initial_visible_frames": 3,
+      "frames": [
+        [18,433,184,"visible"],
+        [19,437,185,"visible"],
+        [20,440,190,"visible"],
+        [21,445,191,"visible"],
+        [22,450,193,"visible"],
+        [23,453,194,"visible"],
+        [24,455,195,"uncertain"],
+        [25,455,196,"occluded"],
+        [26,454,197,"occluded"],
+        [27,453,197,"occluded"],
+        [28,453,198,"uncertain"],
+        [29,454,200,"visible"],
+        [30,456,204,"visible"],
+        [31,458,209,"visible"],
+        [32,462,212,"visible"]
+      ]
+    },
+    {
+      "name": "following_green_fitting",
+      "target": "Green fitting farther back on the same train, at the forward lower edge of the seat above the rail, crossing the diagonal-to-post junction",
+      "initial_visible_frames": 3,
+      "frames": [
+        [33,333,167,"visible"],
+        [34,338,168,"visible"],
+        [35,342,172,"visible"],
+        [36,345,174,"visible"],
+        [37,349,177,"visible"],
+        [38,352,177,"uncertain"],
+        [39,356,177,"occluded"],
+        [40,359,176,"occluded"],
+        [41,361,173,"uncertain"],
+        [42,364,169,"visible"],
+        [43,366,167,"visible"]
+      ]
+    }
+  ]
+}

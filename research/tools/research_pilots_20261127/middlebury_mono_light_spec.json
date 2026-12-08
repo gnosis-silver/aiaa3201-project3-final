@@ -1,0 +1,19 @@
+{
+  "middlebury-mono-light": {
+    "pairs": {"Motorcycle": "MotorcycleE", "Piano": "PianoL"},
+    "source_attempt": 2,
+    "reference_minimum_splat_weight": 0.45,
+    "reference_surface_disagreement_px": 0.75,
+    "edge_ratio": 1.10,
+    "edge_tolerance_px": 2,
+    "minimum_region_pixels": 64,
+    "registration_inliers": 30,
+    "registration_p95_px": 1.0,
+    "local_comparison_radius_px": 3,
+    "steady_rgb_codes": 3,
+    "patch_grid": 3,
+    "patch_feather_px": 12,
+    "outside_patch_margin_px": 32,
+    "protocol": "Use only the two previously registered native right-image pairs. Require the same left image, calibration, left disparity and visibility mask, and audit the unwarped right grid by RGB correspondences. Project available left disparity to the same right grid; prefer nearer disparities and use only contributors labeled co-visible in scores. Compare two projection rules. Run the original checkpoint at native RGB size in automatic and supplied right-K branches. Compare the real alternate with the original, a global affine RGB transform, and its paired inverse. Isolate a local edit by transplanting the one tile with the largest affine residual using a feathered boundary. The image outside this tile is bit-identical. Use unchanged right axial-depth reference masks and report metric error, signed boundary recall, and paired prediction changes before and after a per-image scale adjustment. Treat each of the two pairs as an individual case."
+  }
+}

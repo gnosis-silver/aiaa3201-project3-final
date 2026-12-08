@@ -1,0 +1,380 @@
+{
+  "nyu-opening": {
+    "scored_patch_inset_px": 5,
+    "feather_px": 5,
+    "sensor_m": [
+      0.5,
+      9.95
+    ],
+    "max_sensor_skew_s": 0.03,
+    "minimum_far_support": 0.4,
+    "minimum_wall_support": 0.85,
+    "minimum_far_samples": 120,
+    "max_far_p90_p10_fraction": 0.3,
+    "max_wall_p90_p10_fraction": 0.15,
+    "minimum_far_gap_m": 0.5,
+    "minimum_far_near_ratio": 1.2,
+    "max_wall_near_ratio": 1.22,
+    "brightness_shift_srgb": 32,
+    "texture_sigma_px": 3,
+    "texture_enhancement": 1.8,
+    "remote_margin_px": 24,
+    "matched_brightness_minimum_shift_srgb": 18,
+    "matched_brightness_max_dose_difference_srgb": 8,
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 32011217,
+    "scope": "Curated, one NYUv2 development image per scene. Selection uses RGB inspection, semantic doorway cues and projected rawDepths, with no inference output read during annotation. The explicit label search and simple geometric screen retained 92 scenario examples for RGB inspection. These boxes are interior edit regions, not full doorway masks.",
+    "prior_examples": [
+      {
+        "id": 402,
+        "opening": [
+          180,
+          117,
+          233,
+          149
+        ],
+        "near_candidate": [
+          273,
+          115,
+          326,
+          147
+        ],
+        "reason": "Historic aperture region. Sparse returns and the inspected adjacent arch wall does not provide a closer plane."
+      },
+      {
+        "id": 457,
+        "opening": [
+          163,
+          113,
+          329,
+          255
+        ],
+        "reason": "Historic opening region. Too few usable direct depth readings."
+      }
+    ],
+    "cases": [
+      {
+        "id": 11,
+        "type": "interior",
+        "note": "Door at the end of the hallway behind the near wall.",
+        "opening": [
+          100,
+          226,
+          145,
+          280
+        ],
+        "near": [
+          278,
+          226,
+          323,
+          280
+        ],
+        "wall": [
+          276,
+          142,
+          321,
+          196
+        ]
+      },
+      {
+        "id": 250,
+        "type": "window",
+        "note": "Window surface seen across an open kitchen doorway.",
+        "opening": [
+          270,
+          169,
+          310,
+          225
+        ],
+        "near": [
+          194,
+          169,
+          234,
+          225
+        ],
+        "wall": [
+          188,
+          91,
+          228,
+          147
+        ]
+      },
+      {
+        "id": 294,
+        "type": "interior",
+        "note": "Rear wall through the classroom doorway.",
+        "opening": [
+          172,
+          130,
+          226,
+          190
+        ],
+        "near": [
+          260,
+          125,
+          314,
+          185
+        ],
+        "wall": [
+          377,
+          184,
+          431,
+          244
+        ]
+      },
+      {
+        "id": 547,
+        "type": "interior",
+        "note": "Kitchen background seen through the door from the dining room.",
+        "opening": [
+          441,
+          88,
+          483,
+          146
+        ],
+        "near": [
+          330,
+          100,
+          372,
+          158
+        ],
+        "wall": [
+          222,
+          138,
+          264,
+          196
+        ]
+      },
+      {
+        "id": 601,
+        "type": "interior",
+        "note": "Stair landing and wall beyond the living-room opening.",
+        "opening": [
+          499,
+          104,
+          537,
+          150
+        ],
+        "near": [
+          357,
+          104,
+          395,
+          150
+        ],
+        "wall": [
+          267,
+          45,
+          305,
+          91
+        ]
+      },
+      {
+        "id": 647,
+        "type": "interior",
+        "note": "Vanity front inside the bathroom opening.",
+        "opening": [
+          250,
+          285,
+          289,
+          339
+        ],
+        "near": [
+          145,
+          143,
+          184,
+          197
+        ],
+        "wall": [
+          72,
+          143,
+          111,
+          197
+        ]
+      },
+      {
+        "id": 729,
+        "type": "interior",
+        "note": "Floor behind the bathroom doorway.",
+        "opening": [
+          77,
+          93,
+          124,
+          143
+        ],
+        "near": [
+          293,
+          125,
+          340,
+          175
+        ],
+        "wall": [
+          302,
+          185,
+          349,
+          235
+        ]
+      },
+      {
+        "id": 871,
+        "type": "interior",
+        "note": "Far end of the dark opening beside the kitchen wall.",
+        "opening": [
+          218,
+          118,
+          275,
+          179
+        ],
+        "near": [
+          342,
+          118,
+          399,
+          179
+        ],
+        "wall": [
+          347,
+          199,
+          404,
+          260
+        ]
+      },
+      {
+        "id": 886,
+        "type": "interior",
+        "note": "Rear interior through the right arch.",
+        "opening": [
+          308,
+          112,
+          351,
+          169
+        ],
+        "near": [
+          194,
+          116,
+          237,
+          173
+        ],
+        "wall": [
+          154,
+          56,
+          197,
+          113
+        ]
+      },
+      {
+        "id": 922,
+        "type": "interior",
+        "note": "Visible surface inside the dark bedroom opening on the right.",
+        "opening": [
+          542,
+          93,
+          578,
+          155
+        ],
+        "near": [
+          465,
+          93,
+          501,
+          155
+        ],
+        "wall": [
+          418,
+          93,
+          454,
+          155
+        ]
+      },
+      {
+        "id": 997,
+        "type": "interior",
+        "note": "Rear wall through the opening on the right.",
+        "opening": [
+          522,
+          106,
+          551,
+          151
+        ],
+        "near": [
+          456,
+          108,
+          485,
+          153
+        ],
+        "wall": [
+          368,
+          47,
+          397,
+          92
+        ]
+      },
+      {
+        "id": 1111,
+        "type": "window",
+        "note": "Bright window beyond the narrow bathroom opening.",
+        "opening": [
+          264,
+          143,
+          298,
+          193
+        ],
+        "near": [
+          176,
+          143,
+          210,
+          193
+        ],
+        "wall": [
+          176,
+          213,
+          210,
+          263
+        ]
+      },
+      {
+        "id": 1374,
+        "type": "window",
+        "note": "Wall and glazing at the far end of the opening.",
+        "opening": [
+          365,
+          169,
+          411,
+          225
+        ],
+        "near": [
+          425,
+          94,
+          471,
+          150
+        ],
+        "wall": [
+          502,
+          132,
+          548,
+          188
+        ]
+      },
+      {
+        "id": 1382,
+        "type": "window",
+        "note": "Bright window seen through the opening to the kitchen.",
+        "opening": [
+          508,
+          48,
+          551,
+          98
+        ],
+        "near": [
+          370,
+          70,
+          413,
+          120
+        ],
+        "wall": [
+          129,
+          70,
+          172,
+          120
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "nyu-opening-hard": {
+    "scored_patch_inset_px": 5,
+    "feather_px": 5,
+    "sensor_m": [
+      0.5,
+      9.95
+    ],
+    "max_sensor_skew_s": 0.03,
+    "minimum_far_support": 0.4,
+    "minimum_wall_support": 0.85,
+    "minimum_far_samples": 120,
+    "max_far_p90_p10_fraction": 0.3,
+    "max_wall_p90_p10_fraction": 0.15,
+    "minimum_far_gap_m": 0.5,
+    "minimum_far_near_ratio": 1.2,
+    "max_wall_near_ratio": 1.22,
+    "brightness_shift_srgb": 32,
+    "texture_sigma_px": 3,
+    "texture_enhancement": 1.8,
+    "remote_margin_px": 24,
+    "matched_brightness_minimum_shift_srgb": 18,
+    "matched_brightness_max_dose_difference_srgb": 8,
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 32011217,
+    "scope": "Follow-up selected on frozen development predictions before the new edits. Grid proposals required at least 1 m and a 1.5x measured gap, far prediction at most 80% of measured depth, and predicted log contrast below 65% of measured contrast. At most one grid case per scene. Visual review retained physical openings with an intact nearby wall patch and a separate equal-area wall control. This is a failure-conditioned case series.",
+    "prior_examples": [],
+    "cases": [
+      {
+        "id": 52,
+        "type": "interior",
+        "note": "Rear of kitchen through the pass-through.",
+        "opening": [
+          113,
+          161,
+          146,
+          200
+        ],
+        "near": [
+          197,
+          161,
+          230,
+          200
+        ],
+        "wall": [
+          112,
+          50,
+          145,
+          89
+        ]
+      },
+      {
+        "id": 624,
+        "type": "interior",
+        "note": "Rear office through an open door.",
+        "opening": [
+          239,
+          105,
+          272,
+          144
+        ],
+        "near": [
+          197,
+          105,
+          230,
+          144
+        ],
+        "wall": [
+          185,
+          56,
+          218,
+          95
+        ]
+      },
+      {
+        "id": 984,
+        "type": "interior",
+        "note": "Dark surfaces in the opening left of the bedroom dresser.",
+        "opening": [
+          211,
+          161,
+          244,
+          200
+        ],
+        "near": [
+          169,
+          161,
+          202,
+          200
+        ],
+        "wall": [
+          169,
+          108,
+          202,
+          147
+        ]
+      },
+      {
+        "id": 1272,
+        "type": "interior",
+        "note": "Dark interior above the threshold in the opening beside the window.",
+        "opening": [
+          141,
+          147,
+          174,
+          186
+        ],
+        "near": [
+          57,
+          147,
+          90,
+          186
+        ],
+        "wall": [
+          56,
+          92,
+          89,
+          131
+        ]
+      },
+      {
+        "id": 1326,
+        "type": "interior",
+        "note": "Rear wall of the kitchen seen through a wall cutout.",
+        "opening": [
+          183,
+          119,
+          216,
+          158
+        ],
+        "near": [
+          267,
+          119,
+          300,
+          158
+        ],
+        "wall": [
+          236,
+          75,
+          269,
+          114
+        ]
+      },
+      {
+        "id": 1344,
+        "type": "interior",
+        "note": "Wall at the far end of the passage left of the dresser.",
+        "opening": [
+          155,
+          119,
+          188,
+          158
+        ],
+        "near": [
+          239,
+          119,
+          272,
+          158
+        ],
+        "wall": [
+          237,
+          167,
+          270,
+          206
+        ]
+      },
+      {
+        "id": 1391,
+        "type": "interior",
+        "note": "Rear wall through the opening in the dining room.",
+        "opening": [
+          253,
+          161,
+          286,
+          200
+        ],
+        "near": [
+          169,
+          161,
+          202,
+          200
+        ],
+        "wall": [
+          163,
+          118,
+          196,
+          157
+        ]
+      },
+      {
+        "id": 1425,
+        "type": "interior",
+        "note": "Rear space through the arch left of the piano.",
+        "opening": [
+          127,
+          91,
+          160,
+          130
+        ],
+        "near": [
+          71,
+          91,
+          104,
+          130
+        ],
+        "wall": [
+          62,
+          47,
+          95,
+          86
+        ]
+      }
+    ],
+    "screened_candidate_ids": [
+      673,
+      150,
+      737,
+      652,
+      665,
+      720,
+      1084,
+      1043,
+      854,
+      499,
+      586,
+      455,
+      1015,
+      52,
+      502,
+      658,
+      1272,
+      1326,
+      914,
+      1391,
+      1344,
+      1425,
+      624,
+      984
+    ]
+  }
+}

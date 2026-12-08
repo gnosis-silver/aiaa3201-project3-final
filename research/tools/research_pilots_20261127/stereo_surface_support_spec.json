@@ -1,0 +1,13 @@
+{
+  "stereo-surface-support": {
+    "previous_attempt": 1,
+    "reference_window_tolerance_px": 1.0,
+    "separated_disparity_px": 2.0,
+    "min_separated_pixels": 7,
+    "min_support_pixels": 9,
+    "rgb_prefilter_sigma": 0.8,
+    "rgb_channel_difference": 0.08,
+    "synthetic_cases": ["one_depth", "depth_step"],
+    "protocol": "Reuse the exact previous depth-edge and other-interior samples in 12 trainQ and 11 quarter-size Mobile 2021 scenes. Use all original positive integer disparities and the original ZNCC/check thresholds. Inside a 7x7 window, keep the 4-connected component containing the left center, using known disparity within 1 px of the center or a fixed smoothed RGB difference rule. Below 9 pixels fall back to the full window. Match each support size with a concentric nearest-pixel control. The mask belongs to the candidate left center and is used in both directions; right disparity is never used by matching. Report all edge points, the subgroup with at least seven pixels differing by more than 2 px in the left window, and the original interior controls. Reuse the known depth step and its single-depth counterpart to test the geometry."
+  }
+}

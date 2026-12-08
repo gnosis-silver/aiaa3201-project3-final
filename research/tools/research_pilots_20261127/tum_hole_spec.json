@@ -1,0 +1,26 @@
+{
+  "tum-hole-reprojection": {
+    "target_attempt": 1,
+    "shared_attempt": 2,
+    "strength_input_attempt": 1,
+    "sequences": ["freiburg1_xyz", "freiburg1_desk", "freiburg3_structure_texture_near", "freiburg3_long_office_household"],
+    "target_frames_per_sequence": 24,
+    "crop_yx": [45, 471, 41, 601],
+    "lattice_step": 5,
+    "sensor_range_m": [0.5, 5.0],
+    "zbuffer_sensor_range_m": [0.001, 10.0],
+    "pair_offsets_s": [0.12, 0.40],
+    "pair_offset_slack_s": [0.06, 0.075],
+    "agreement_m": 0.03,
+    "agreement_relative": 0.02,
+    "source_patch_span_m": 0.05,
+    "source_patch_span_relative": 0.03,
+    "hole_rim_radius_px": 3,
+    "depth_edge_radius_px": 2,
+    "depth_edge_step_m": 0.05,
+    "depth_edge_step_relative": 0.10,
+    "report_error_threshold_m": 0.05,
+    "old_score_tolerance": 0.00005,
+    "protocol": "Freeze the teammate's common 72 target frames and the 24 previously selected office frames. Interpolate camera pose at each depth timestamp. Use native registered RGB grid and in-camera axial depth. Select independent short/long past-future depth pairs by timestamp only. Do not read any target sensor value to build candidate depths. Reproject with a frontmost z-buffer, use mutual source support on the candidate's target-center ray and treat the other pair as corroboration. Assess against withheld measured target readings, label natural zeros separately, and compare both models at shared accepted points. Candidate depth on natural holes is a multi-view proxy."
+  }
+}

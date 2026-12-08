@@ -1,0 +1,22 @@
+{
+  "tum-video-calibration-inputs": {
+    "rgbd_attempt": 1,
+    "track_attempt": 2,
+    "expected_clips": 21,
+    "expected_frames": 672,
+    "camera_methods": ["auto", "known"]
+  },
+  "tum-video-calibration": {
+    "prediction_attempt": 3,
+    "rgbd_attempt": 1,
+    "track_attempt": 2,
+    "fixed_prefix_frames": 6,
+    "trailing_mean_frames": 5,
+    "frame_sample_stride_px": 5,
+    "primary_lags": [1, 25],
+    "motion_sign_minimum_m": 0.03,
+    "tight_sensor_pose_gap_m": 0.02,
+    "tight_roundtrip_px": 0.5,
+    "protocol": "Evaluate UniDepthV2 at the native rectified 480x640 resolution with inferred and measured camera intrinsics. Use the four TUM recordings and 21 pre-existing clips at their old RGB timestamps. Compare raw metric output, the shared NYU curve, frozen NYU per-frame coefficients, the median of the first six coefficient pairs, and a causal five-frame mean. The two coefficient strategies use only model predictions. Compute sampled frame AbsRel and same-point axial-depth change error in meters, against pose-derived and measured endpoint depths. Keep the frozen tracks and repeat on tighter geometric support. Compare the coefficient-update contribution with the target error before that update. The primary decisions use one-frame lags across the four recordings and 25-frame forward lags. A coefficient smoother is only a candidate if it improves the short lag versus per-frame updates, maintains long-lag accuracy and offers value over the raw depth. Summaries average frame pairs within clips, clips within recordings, then recordings."
+  }
+}

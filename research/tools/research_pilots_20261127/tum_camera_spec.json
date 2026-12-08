@@ -1,0 +1,23 @@
+{
+  "tum-camera-inputs": {
+    "sequences": ["freiburg1_xyz", "freiburg1_desk", "freiburg3_structure_texture_near", "freiburg3_long_office_household"],
+    "time_blocks_per_recording": 12,
+    "target_fractions": [0.25, 0.75],
+    "maximum_rgb_depth_skew_s": 0.022
+  },
+  "tum-camera-transfer": {
+    "input_attempt": 1,
+    "reference_range_m": [0.5, 5.0],
+    "range_sensitivity_m": [0.45, 6.0],
+    "near_far_cutoffs_m": [2.0, 4.0],
+    "minimum_band_pixels": 400,
+    "smooth_support_window_px": 5,
+    "smooth_support_relative_span": 0.05,
+    "smooth_support_absolute_span_m": 0.03,
+    "focal_factors": [0.9, 1.1],
+    "focal_check_every_blocks": 4,
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011138,
+    "frame_harm_threshold_absrel": 0.02
+  }
+}

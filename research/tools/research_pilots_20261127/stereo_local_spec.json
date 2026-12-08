@@ -1,0 +1,18 @@
+{
+  "stereo-local-resolution": {
+    "border_attempt": 1,
+    "native_attempt": 2,
+    "mix_review_attempt": 2,
+    "mobile_scale": 4,
+    "native_window_px": 21,
+    "context_px": 32,
+    "cpu_threads": 2,
+    "timed_repetitions": 5,
+    "order_seed": 32011164,
+    "depth_tolerance_cm": [2, 5, 10],
+    "distance_boundaries_m": [2, 4, 8, 16],
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011165,
+    "protocol": "Replay the 21 px full-native bidirectional SGBM on the existing Middlebury 2021 left-strip grid. Compare common-width and direction-specific native prefixes with equal left/right origins and a full legal reverse disparity range. SGBM parameters and disparity range stay fixed. Replace only existing quarter-resolution outputs where the alternate prediction passes native support and consistency; preserve the original count and locations. Benchmark warm, interleaved bidirectional rematches starting from shared decoded grayscale arrays, through the left-strip checks."
+  }
+}

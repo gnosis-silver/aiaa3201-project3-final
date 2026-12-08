@@ -1,0 +1,53 @@
+# Downloaded data, checkpoints, repositories, and environments
+external/
+downloads/
+.venv/
+venv/
+env/
+
+# Generated experiment outputs and large arrays
+outputs/*
+!outputs/.gitkeep
+*.npy
+*.npz
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.mat
+
+# LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# The final submission PDF and vector figure PDFs are explicitly included.
+!report/*.pdf
+!paper/*.pdf
+!paper/figures/*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets and local configuration
+.env
+*.local.yaml
+*.local.json

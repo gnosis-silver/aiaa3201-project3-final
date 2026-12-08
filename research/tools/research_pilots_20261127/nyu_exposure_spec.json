@@ -1,0 +1,18 @@
+{
+  "nyu-exposure": {
+    "anchor_attempt": 1,
+    "scene_count": 60,
+    "gain_down": 0.5,
+    "gain_up": 2.0,
+    "blind_gain_range": [0.25, 4.0],
+    "minimum_region_pixels": 200,
+    "minimum_confirmed_edges": 40,
+    "edge_ratio": 1.1,
+    "edge_tolerance_px": 2,
+    "inference_seed": 32011406,
+    "bootstrap_repetitions": 4000,
+    "cache_max_error_m": 0.001,
+    "cache_mean_error_m": 0.00001,
+    "protocol": "Use 60 distinct development scenes not in the earlier 80-scene roster. The earlier roster sets only a target median of linear RGB luminance. Hold the crop, checkpoint, scene fold and references fixed. Apply half and twice gain in a standard sRGB decoding and encoding simulation with 8-bit rounding. Apply each known inverse gain to the encoded result. Compare an input-only median brightness correction on the original, dim and clipped inputs. Repeat original, dim and clipped with the clean image estimated K supplied to all three. Reuse strict003 out-of-fold parameters with features recomputed for each prediction. Score metric and signed errors, sensor-backed boundaries, and log-depth change with a common per-image scale removed. Preserve all evaluated scene pairs and report support for regional scores."
+  }
+}

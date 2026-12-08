@@ -1,0 +1,28 @@
+{
+  "stereo-ambiguity": {
+    "sample_per_region": 384,
+    "sample_seed": 32011277,
+    "batch_points": 96,
+    "methods": {"zncc7": ["zncc", 7], "zncc5": ["zncc", 5], "mad7": ["mad", 7]},
+    "weak_texture_std": 0.02,
+    "candidate_count": 5,
+    "candidate_separation_px": 3,
+    "cost_precision_decimals": 12,
+    "near_tie": {"zncc": 0.02, "mad": 0.005},
+    "reference_tolerance_px": 1.0,
+    "lr_tolerance_px": 1,
+    "synthetic": {
+      "seed": 32011278,
+      "shape": [88, 240],
+      "disparity_limit": 49,
+      "base_disparity": 17,
+      "other_disparity": 29,
+      "period_px": 8,
+      "noise_std": 0.003,
+      "interior_columns": [60, 180, 2]
+    },
+    "real_examples": {"Vintage": "weak_texture", "Piano": "repeated_texture", "Teddy": "depth_edge"},
+    "synthetic_examples": {"weak_noise": "interior", "periodic_exact": "interior", "depth_step": "two_rows_from_edge"},
+    "protocol": "Keep the previously registered unmodified 12 trainQ and 11 quarter-size Mobile 2021 pairs and real common support. Partition by reference depth edge first, low left patch contrast second, horizontal self-similarity third, and the remaining support. Freeze at most 384 points per scene and region before reading matching costs. Reuse the 7x7 full-patch search footprint and positive integer disparity range across 7x7 ZNCC, 5x5 ZNCC and 7x7 mean absolute difference. Save reference-band rank and five greedily selected low-cost candidates separated by at least three pixels. Rank and reciprocity use the same cost in both directions. Test exact round trips and the original one-pixel left-right tolerance. Calibrated synthetic cases hold known projection and use controlled contrast, repetition, and depth steps."
+  }
+}

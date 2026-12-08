@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiaa3201-depth"
+version = "0.1.0"
+description = "AIAA3201 Project 3: monocular metric depth and video consistency"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "opencv-python>=4.8",
+  "matplotlib>=3.7",
+  "imageio>=2.31",
+  "imageio-ffmpeg>=0.4.9",
+  "tqdm>=4.66",
+  "h5py>=3.10",
+  "einops>=0.7",
+  "timm>=0.9",
+  "huggingface_hub>=0.22",
+  "safetensors>=0.4",
+  "torch>=2.1",
+  "torchvision>=0.16",
+]
+
+[project.scripts]
+aiaa3201-part1-stereo = "aiaa3201_depth.part1_stereo:main"
+aiaa3201-part1-frame-depth = "aiaa3201_depth.part1_frame_depth:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

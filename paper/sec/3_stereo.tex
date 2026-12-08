@@ -1,0 +1,16 @@
+\section{Part I: Stereo Baseline and Local Rematching}
+
+\subsection{Middlebury baseline}
+We run OpenCV StereoSGBM and StereoBM on 15 quarter-resolution Middlebury `trainingQ` pairs. Fixed-point disparity is divided by 16, and each scene's calibration converts disparity to metric depth. SGBM obtains macro MAE 1.8656 px and 75.70\% macro valid coverage; BM obtains 1.5238 px but only 57.98\% coverage. BM's lower error is therefore measured on an easier valid region. SGBM is retained as the primary stereo baseline.
+
+\subsection{Native-resolution local rematching}
+Coarse disparity suppresses small depth differences. We identify the left output strip and the right-image search region that can influence it, then recompute only this crop at native resolution while preserving the full search range and left-right consistency check. Full-image native rematching and direct use of refined values are strong controls.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.91\textwidth]{fig04_stereo_rematch.pdf}
+\caption{Local native-resolution stereo rematching. It increases within-5-cm coverage and reduces additional matching cost, but the ETH3D mean centimetre error increases because of the far-range tail.}
+\label{fig:stereo}
+\end{figure*}
+
+On 54,258 common Middlebury positions, the number of points within 5 cm increases from 25,315 with coarse values to 28,117 after local rematching; full rematching obtains 28,116. Additional bidirectional matching time falls from 14.47 s to 4.11 s, 28.4\% of full-image rematching. On 40,707 common ETH3D positions, the counts are 7,495, 11,112, and 11,141 for coarse, refined, and cost-selected values. However, mean ETH3D error rises from 79.57 cm to 95.63 cm: the method improves inlier coverage and efficiency, but not the long-tail average (Fig.~\ref{fig:stereo}).

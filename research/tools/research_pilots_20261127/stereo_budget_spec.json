@@ -1,0 +1,18 @@
+{
+  "stereo-strip-budget": {
+    "local_attempt": 2,
+    "border_attempt": 1,
+    "tiles": 6,
+    "vertical_context_native_px": 32,
+    "tile_budgets": [2, 3],
+    "tolerance_cm": 5,
+    "sensitivity_quarter_px": 0.25,
+    "ridge_penalty": 4.0,
+    "feature_scale_floor": 0.000001,
+    "timed_repetitions": 5,
+    "timing_order_seed": 32011166,
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011167,
+    "protocol": "Use the same eleven Middlebury 2021 scenes, quarter output positions and native shared-prefix bidirectional matcher. Divide the left strip into six disjoint equal-height cores. Match fixed-height crops with real vertical context, shifted inward at the image ends. Replay all six tile outputs and the full-height prefix before scoring. At budgets of two and three tiles, compare exact uniform sampling, capped quarter left-right centimeter risk, a fixed ridge fit of net 5 cm gains from other physical scenes, and an oracle based on actual gains. Keep output positions via quarter fallback. Only the oracle uses the target-scene reference to select tiles. Match timings exclude decoding and initial quarter matching."
+  }
+}

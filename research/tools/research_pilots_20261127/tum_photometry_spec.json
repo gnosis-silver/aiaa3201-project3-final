@@ -1,0 +1,24 @@
+{
+  "tum-photometry-replay": {
+    "truth_attempt": 2,
+    "lags": [1, 15],
+    "primary_size": 280,
+    "sensitivity_size": 518,
+    "sensitivity_lag": 1,
+    "sensitivity_conditions": ["affine", "clipped_gain"],
+    "conditions": {
+      "affine": {"gain": 0.78, "offset": 0.20},
+      "clipped_gain": {"gain": 1.55, "offset": 0.0},
+      "shade": {"gain": 1.0, "left_gain": 0.55, "offset": 0.0}
+    },
+    "reference_pixel_tolerance": 1.5,
+    "reference_low_motion_inverse_m": 0.01,
+    "protocol": "Take the earliest geometry-scored pair in each frozen clip and lag without using flow quality or predictions. Edit only the second RGB frame on the same grid in each pair. At 518 px recheck the earliest chosen adjacent pair per recording and kind for the two global edits. Record forward-backward and photometric evidence on exactly the original geometry points. Replay the original single-frame DAv2 and the complete offline VDA window with the edited frame in its original slot. Preserve the original per-clip inverse-depth conversion for scoring."
+  },
+  "tum-photometry-scores": {
+    "replay_attempt": 1,
+    "minimum_subset_points": 20,
+    "local_clipping_window_px": 9,
+    "local_clipping_fraction": 0.25
+  }
+}

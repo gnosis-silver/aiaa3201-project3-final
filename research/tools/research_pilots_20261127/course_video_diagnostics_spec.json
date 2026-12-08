@@ -1,0 +1,13 @@
+{
+  "course-video-diagnostics": {
+    "blue_excess": [17, 25, 35],
+    "main_blue_excess": 25,
+    "blue_over_green": 7,
+    "anchor_xyxy_fraction": [0.82, 0.14, 0.95, 0.42],
+    "fixed_rows_source": [174, 200, 241],
+    "fast_position_quantile": 0.75,
+    "minimum_fast_displacement_px": 1.0,
+    "rgb_edge_percentile": 85,
+    "clip_display_quantiles": [0.01, 0.99]
+  }
+}

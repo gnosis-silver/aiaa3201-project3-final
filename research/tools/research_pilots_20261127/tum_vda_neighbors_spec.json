@@ -1,0 +1,13 @@
+{
+  "tum-vda-neighbors": {
+    "truth_attempt": 2,
+    "lag": 25,
+    "shuffle_seed": 32011207
+  },
+  "tum-vda-neighbor-scores": {
+    "prediction_attempt": 1,
+    "initial_range_quantiles": [0.2, 0.8],
+    "tight_sensor_pose_gap_m": 0.015,
+    "tight_roundtrip_px": 0.5
+  }
+}

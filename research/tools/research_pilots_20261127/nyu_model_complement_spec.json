@@ -1,0 +1,13 @@
+{
+  "nyu-model-complement": {
+    "scene_sample": 60,
+    "seed": 32011204,
+    "edge_ratio": 1.1,
+    "edge_tolerance_px": 2,
+    "same_budget_pixel_fraction": 0.02,
+    "bounded_ratio": 1.20,
+    "local_sigma_px": 3,
+    "aligned_grid_size": 16,
+    "bootstrap_repetitions": 4000
+  }
+}

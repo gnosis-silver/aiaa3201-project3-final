@@ -1,0 +1,14 @@
+{
+  "nyu-card-allocation": {
+    "budgets": [0, 10, 25, 50, 75, 100],
+    "primary_budget": 25,
+    "ridge_penalty": 0.1,
+    "depth_margin_relative": 0.05,
+    "edge_jump_relative": 0.03,
+    "edge_distance_px": 2,
+    "canny_gray_thresholds": [35, 90],
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011151,
+    "protocol": "Use the 100 frozen NYUv2 development card placements. The sole added action is one cached-base spatially anchored crop at the same click. Allocate a fixed count to each historical held-out scene fold by largest remainder. Learn original risk and net benefit with the same pre-crop RGB and full-prediction features and fixed ridge penalty. Train on the other folds with equal-scene weights. Rank the score times each card's contribution to the equal-scene loss. Compare a depth-margin rule, expected uniform random allocation, and offline rankings by true original risk and true gain. Score the frozen narrow-foreground and background masks, click-depth error, paired repairs and new errors, and the fixed-policy scene-resampling sensitivity at the primary budget."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "nyu-opening-hard-review": {
+    "main_attempt": 1,
+    "input_stage": "nyu-opening-hard",
+    "input_spec": "nyu_opening_hard_spec.json",
+    "illustration_id": 52
+  }
+}

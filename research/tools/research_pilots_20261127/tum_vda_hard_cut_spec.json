@@ -1,0 +1,17 @@
+{
+  "tum-vda-hard-cut": {
+    "input_attempt": 1,
+    "input_sizes": [280, 518],
+    "grid_step_px": 24,
+    "prefix_frames": 10,
+    "overlap_cut_frame": 28,
+    "sensor_range_m": [0.45, 6.0]
+  },
+  "tum-vda-hard-cut-scores": {
+    "prediction_attempt": 1,
+    "late_anchor_start": 14,
+    "minimum_points_per_split": 24,
+    "recovery_limits_per_m": [0.01, 0.02, 0.04],
+    "recovery_consecutive_frames": 3
+  }
+}

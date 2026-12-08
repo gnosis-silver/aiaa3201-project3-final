@@ -1,0 +1,11 @@
+{
+  "stereo-thin-structure": {
+    "extra_sites_per_kind_and_scene": 5,
+    "extra_site_spacing_work_px": 25,
+    "native_center_error_px": 2,
+    "native_center_sensitivity_px": 4,
+    "sgbm_window": 5,
+    "minimum_flank_samples": 3,
+    "protocol": "Retain the Round 33 real strips and freeze additional disjoint profiles using only the left RGB and left reference disparity, before reading monocular predictions or matching. Use the original profile dimensions and the original left-side strip criteria for the extension. Compare the cached Round 33 high-canvas left prediction, a direct resize of native left RGB to that high canvas, and SGBM from two RGBs at the working, direct-high, and native sizes. Direct-high monocular and stereo use the same left input content pixels. Map all estimates to the frozen working profile grid. Verify center visibility in the left and right structure-light references. Score the image-only stereo search for center disparity, both depth edges, and at least 70 percent consecutive recovery; score plane-color strips for false foreground. Keep the original and additional rosters identifiable, and use the native-only stereo arm to show the extra effect of sampling. The fixed profiles are an evidence audit, with no automatic repair or detection claim."
+  }
+}

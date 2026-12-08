@@ -1,0 +1,9 @@
+{
+  "nyu-label-far": {
+    "source_attempt": 1,
+    "labeled_images": 24,
+    "max_replacements": 8,
+    "seed": 32011129,
+    "protocol": "Keep the prior 24 distinct training scenes and existing development holdouts for each draw. Use the full crop prediction-only fraction above 4 m to identify the eight slots with the largest positive change available within that scene. Replace a slot with its highest-coverage alternative. The matched control replaces the same slots with a randomly selected different image from those same scenes. Keep the previous fitting rules and evaluation points. Use the training reference only to audit the selected far-pixel share after selection. Compare far error, overall error, and scene-average image harm against the original one-per-scene allocation."
+  }
+}

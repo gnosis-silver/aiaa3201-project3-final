@@ -1,0 +1,79 @@
+{
+  "version": "lora-visual-risk-gate-eth3d-blind-2026-12-03-v1",
+  "status": "predeclared before decoding ETH3D depth values against any model prediction or computing any model metric",
+  "dataset": "ETH3D multi-view training, sparse laser evaluation",
+  "source": "https://www.eth3d.net/datasets",
+  "scenes": [
+    "office",
+    "pipes",
+    "meadow"
+  ],
+  "views_per_scene": 10,
+  "frames": 30,
+  "test_design": {
+    "external": true,
+    "scene_equal": true,
+    "independent_images": true,
+    "temporal_smoothing": false,
+    "gate_evaluation_window": 1,
+    "gate_state_reset_per_image": true,
+    "reason": "ETH3D views are independent photographs; their file order does not define video time"
+  },
+  "preprocessing": {
+    "resolution": "768 x 512",
+    "crop": null,
+    "ground_truth": "laser scan transformed by scan_alignment.mlp, projected through COLMAP world-to-camera poses, then filtered by the occlusion proxy",
+    "depth_units": "metres",
+    "valid_depth_range_m": [
+      0.05,
+      10.0
+    ],
+    "valid_rule": "mask == 1, finite GT, GT within range, and finite positive Base and LoRA predictions",
+    "model_output_clip_m": [
+      0.001,
+      10.0
+    ]
+  },
+  "methods": {
+    "base": "UniDepthV2-Small",
+    "raw_lora": "direct rank-4 LoRA",
+    "center_half": "center-median log-scale shift plus 0.5 blend",
+    "gate": "frozen v4 visual/OOD risk gate in independent-image mode"
+  },
+  "gate_config": {
+    "window": 11,
+    "evaluation_window": 1,
+    "quantile": "q10",
+    "margin": 0.001,
+    "ood_cut": 1.0
+  },
+  "runtime_environment": {
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "torch": "2.11.0+cu128",
+    "sklearn": "1.9.1",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "hashes": {
+    "base_checkpoint": "93705CB3295DD7476B44911B8A55F5215BF74E8D5ECCD27CECDB1B338270A648",
+    "rank4_adapter": "05A16992023C6276651ED3B9B2E2951AC4EA50B324F81C7BDD152343D0AE8A24",
+    "gate_model": "E7A5F23337675285AB330106304CD880653E2B6AC7E0F59820C3C00697833528",
+    "frame_manifest": "682E614F8A83E9655A726841969682FB54BBD08C16BA80F60A44108E51AE8B6D",
+    "preprocessing_script": "BFB7DB6C9EA71D09AC5EC3915E146B82B950144F5993CAA31450EC6ED8CF745A",
+    "cache_metadata": "62F5834F3E022D0EBB2659826A15FE08E3796F7FECB6F6DF94A818C340C58CDF",
+    "cache_manifest": "A598620E63452F7B1F8B7BDF88CAD2E84A40114DE0BAF8DB84E819694B268EC5",
+    "source_archives": {
+      "multi_view_training_dslr_occlusion.7z": "94C7DD6FA536076CE65790AFFD83F4497534E72426C847BAC8B1858C335623D1",
+      "multi_view_training_dslr_scan_eval.7z": "C47042BDECF29CA1D7E468182F0484869178C12CB2EC3C89E47B3C4E9189B962",
+      "multi_view_training_dslr_undistorted.7z": "0BC3E337626FB37397E6B12AF36DC96A18FED6C88872F775AACD589F80E0F941"
+    }
+  },
+  "success_criteria": {
+    "gate_absrel_improvement_at_least_0_10pp": true,
+    "no_scene_absrel_degradation_above_0_25pp": true,
+    "no_scene_rmse_degradation_above_0_005m": true,
+    "no_scene_delta1_degradation_above_1pp": true
+  },
+  "no_tuning_after_first_metric": true
+}

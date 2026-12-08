@@ -1,0 +1,11 @@
+{
+  "tum-target-labels": {
+    "transfer_attempt": 1,
+    "nyu_overlap_attempt": 1,
+    "images_per_fit": [1, 3, 6],
+    "samples_per_training_frame": 256,
+    "sampling_seed": 32011149,
+    "frame_seed": 32011150,
+    "protocol": "Exchange the two recordings with identical known intrinsics within each calibration. Use the same 24 held-out views and all of their registered in-range depth pixels per recording. Select one anchor in each of the 12 training time blocks. Nest that anchor into three views, one per temporal third, and six views, one per temporal sixth. Freeze 256 measured pixels per training view, shared by all draws, families, and camera modes. Reuse the original scalar fit and constrained monotone curve, and include the raw and two frozen NYU controls. If the curve solver fails or violates constraints, use identity for that fit and retain the diagnostics. Report equal-recording means with per-band support and selection sensitivity. No target recording labels are used for fitting or choosing any variant."
+  }
+}

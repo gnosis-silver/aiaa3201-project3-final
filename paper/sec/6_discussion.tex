@@ -1,0 +1,11 @@
+\section{Discussion}
+
+\textbf{More inputs are not automatically independent evidence.} A second model, nearby frame, or another object in the same image may repeat the same observation. Stereo rematching, a second viewpoint, and direct range measurements add new geometry and can repair pixels that were never queried. In contrast, unguarded detail transfer and temporal smoothing can introduce new false structure.
+
+\textbf{Aggregate metrics hide operational risk.} ETH3D card errors fall from 770 to 173 while foreground misses rise from 36 to 142. Raw LoRA improves ETH3D average AbsRel but severely regresses TUM and DIODE. A robust depth method must be evaluated per scene and per error type, not only by a global mean.
+
+\textbf{Limitations.} Several card, support-surface, and viewpoint conclusions use simulated measurements or controlled geometry. The ETH3D card study has 68 scored placements and its scene-wise benefit interval crosses zero. Local stereo rematching has a centimetre long-tail cost. The 70-frame video has no independent depth GT. The 30-image ETH3D blind test rejects the current gate and protocol, not every possible adaptive method. strict003, Stage 1, strict004, binary-gate, and v4-gate results are separate models and are not combined into one final calibrator.
+
+\section{Conclusion}
+
+We establish stereo, monocular, and video-depth baselines and then test which additional evidence improves depth under a limited budget. Distributed measurements repair whole virtual cards better than concentrated measurements, but introduce a separate foreground risk. Guarded second-model detail recovers real edges at moderate precision and runtime cost. Native-resolution local stereo rematching improves inlier coverage and efficiency but exposes a long-tail tradeoff. Raw LoRA demonstrates strong cross-domain adaptation, Center-half offers a safer fixed alternative, and the tested automatic gate does not generalize to ETH3D. Extra evidence is useful when it matches the downstream operation and satisfies both average and worst-case safety constraints.

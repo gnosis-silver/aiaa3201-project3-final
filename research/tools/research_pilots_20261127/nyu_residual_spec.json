@@ -1,0 +1,31 @@
+{
+  "nyu-residual-audit": {
+    "evaluation_scenes": 85,
+    "patch_size": 32,
+    "origins_xy": [[53, 57], [69, 73]],
+    "support_fraction": 0.8,
+    "flat_quantile_span": 0.12,
+    "raw_filled_relative_tolerance": 0.05,
+    "predicted_ratio_max": 1.05,
+    "error_thresholds": [0.1, 0.15],
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011127,
+    "selection": "Use all 85 scene groups outside the three November 27 camera experiments, one deterministic fold-interleaved image per group. Apply the archived out-of-fold RGB-only calibrator and check its official filled-depth metrics. Evaluate equal-position medians on the direct-sensor-and-filled common pixels, plus separate fully filled and mostly unsupported patches. Keep a second predeclared grid phase."
+  },
+  "nyu-residual-fit": {
+    "audit_attempt": 1,
+    "fit_scene_pool": 120,
+    "training_raw_support_fraction": 0.6,
+    "training_raw_quantile_span": 0.2,
+    "log_clip": 0.12,
+    "ridge_penalty": 0.015,
+    "huber_delta": 0.1,
+    "huber_iterations": 10,
+    "distance_knots_m": [1.5, 2.5, 4, 6],
+    "counterpart_ratio": 1.05,
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 32011128,
+    "harm_threshold_absrel": 0.02,
+    "protocol": "For each held-out fold use the corresponding archived strict calibration on the training and evaluation images. Fit the residual heads using only the fixed 120-scene earlier-camera roster outside the held-out fold. Fit with raw sensor targets and equal scene weights. Compare matched depth-only, position, local-depth and RGB feature sets. Use the same score image and reference mask for every output. A separate within-patch reference control refits on alternate sensor pixels and scores only on complementary pixels."
+  }
+}

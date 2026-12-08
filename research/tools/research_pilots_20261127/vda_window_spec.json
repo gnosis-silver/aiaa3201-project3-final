@@ -1,0 +1,20 @@
+{
+  "vda-windows": {
+    "origins": [0, 4, 8],
+    "static_source_frames": [17, 36],
+    "baseline_max_range_normalized_mae": 0.001,
+    "baseline_max_range_normalized_p99": 0.005,
+    "target_frame_indexing": "Use zero-based IDs from the original course clip. Positive origins drop a real prefix and use the upstream schedule on the suffix. Actual frame identities in model inputs are checked before their outputs are recorded. Static windows repeat one original RGB frame in all 32 slots."
+  },
+  "vda-window-analysis": {
+    "replay_attempt": 1,
+    "clean_origin_pair": [0, 8],
+    "phase_comparison_origins": [0, 8],
+    "phase_gauge_frames": [9, 10, 11, 12, 13, 14, 15, 16],
+    "affine_grid_step": 4,
+    "overlap_anchor_offsets": [0, 7],
+    "phase_adjacent_pairs": [25, 38],
+    "fixed_coordinate": "All errors and output changes are divided by the range of the archived official VDA output. The phase gauges are fixed per sequence from the same eight pre-overlap frames. Per-frame affine alignment is a diagnostic and is fitted on a disjoint spatial grid.",
+    "scoring": "Reuse RGB-only LK tracks from the first pilot. The alternate affine fits two duplicated overlap frames instead of the two stock keyframes. Alternate alignment is scored on the six other overlap frames and the pairs contained entirely in those frames. In the blend-only intervention the exact official affine maps and the raw windows are shared."
+  }
+}

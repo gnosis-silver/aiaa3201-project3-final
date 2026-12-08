@@ -1,0 +1,7 @@
+{
+  "tum-video-review": {
+    "truth_attempt": 2,
+    "tight_sensor_pose_gap_m": 0.015,
+    "tight_roundtrip_px": 0.5
+  }
+}

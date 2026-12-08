@@ -1,0 +1,11 @@
+{
+  "video-depth-pro-continuous": {
+    "input_size": 280,
+    "baseline_attempt": 2,
+    "frames_per_layout": 32,
+    "layouts": 12,
+    "arms": ["thin", "reveal"],
+    "primary_threshold": 0.03,
+    "interpretation": "Retain Depth Pro as a video-frame donor only if matched-anchor rod recovery improves over the strongest existing single-frame control without a corresponding paint false-positive increase, and reveal recovery is not slower than the existing controls."
+  }
+}

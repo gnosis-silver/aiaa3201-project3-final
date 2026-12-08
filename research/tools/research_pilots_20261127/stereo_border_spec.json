@@ -1,0 +1,19 @@
+{
+  "stereo-border": {
+    "window": 5,
+    "minimum_real_columns": 3,
+    "texture_std": 0.015,
+    "path_p1": 0.08,
+    "path_p2": 0.32,
+    "runner_up_exclusion_px": 2,
+    "context_search_widths": 2,
+    "left_right_threshold_px": 1.0,
+    "correctness_threshold_px": 1.0,
+    "margin_thresholds": [0, 0.01, 0.02, 0.04, 0.08, 0.12, 0.22],
+    "examples": ["Adirondack", "Teddy", "podium1"],
+    "mobile_scale": 4,
+    "mobile_core_span_native_px": 6,
+    "mobile_right_tolerance_native_px": 2.0,
+    "protocol": "Keep each cohort's working image grid and the scene's OpenCV search range. Reproduce the archived matcher and extra 1 px left-right check. Compare masked local ZNCC, the same masked cost with four SGM paths and partial windows, and the same paths with full windows. Check reflected SGBM output for a full real 5x5 footprint as a separate control. Matchers use the image pair and the search range. GT defines only the scoring support and errors. Confirm shared visibility for mobile data with independent right disparity."
+  }
+}

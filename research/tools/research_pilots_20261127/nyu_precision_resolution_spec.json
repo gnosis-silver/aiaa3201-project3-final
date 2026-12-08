@@ -1,0 +1,15 @@
+{
+  "nyu-precision-resolution": {
+    "scene_count": 80,
+    "larger_resolution_level": 7,
+    "warmups_per_mode": 4,
+    "order_seed": 32011332,
+    "bootstrap_repetitions": 4000,
+    "edge_ratio": 1.1,
+    "edge_tolerance_px": 2,
+    "cache_max_error_m": 0.001,
+    "cache_mean_error_m": 0.00001,
+    "cache_absrel_tolerance": 0.00001,
+    "protocol": "Use one previously registered NYU development image per scene, with an even allocation across the five established scene folds. Freeze the checkpoint, upstream RGB path and automatic camera, evaluation crop, mask, clipping and image weighting. Cross default and level 7 internal size with official FP16 autocast and autocast disabled, with TF32 disabled throughout. Measure the actual encoder input and patch projection dtype. Compare log-depth pairs before metric clipping and decompose their squared change into a uniform per-image log ratio and the residual. Use the course reference and the corresponding signed rawDepths jumps as an additional edge check. Do not fit prediction corrections."
+  }
+}

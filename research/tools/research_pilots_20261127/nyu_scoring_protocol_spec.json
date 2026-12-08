@@ -1,0 +1,13 @@
+{
+  "nyu-scoring-protocol": {
+    "course_tolerance": 1e-12,
+    "depth_masks": {
+      "min_0p1": [0.1, 10.0],
+      "min_0p5": [0.5, 10.0],
+      "max_8": [0.001, 8.0]
+    },
+    "depth_bands_m": [0.001, 2.0, 4.0, 6.0, 10.0],
+    "reference_difference_m": 0.05,
+    "protocol": "Reuse the 795 development predictions and the unmodified strict003 outer-fold calibration. Replay both saved course score ledgers. Separate the support change from the reference-value change when using rawDepths, by comparing both references on the same crop pixels and accounting for each reference's exclusive pixels. Change the crop and depth mask with fixed predictions and fixed course prediction clipping. For each scoring region summarize an equal-image mean, pooled pixel metrics, and an equal-scene mean of per-image metrics. Decompose reference switches on exactly the images with nonempty common support. Depth ranges and benchmark variants are diagnostics on development."
+  }
+}

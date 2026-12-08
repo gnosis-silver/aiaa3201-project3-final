@@ -1,0 +1,12 @@
+{
+  "stereo-confidence": {
+    "seed": 32011209,
+    "training_points_per_image": 3000,
+    "tolerance_m": 0.05,
+    "fractions": [
+      0.5,
+      1
+    ],
+    "ridge": 0.015
+  }
+}

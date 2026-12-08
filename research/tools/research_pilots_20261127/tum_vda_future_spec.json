@@ -1,0 +1,21 @@
+{
+  "tum-vda-future": {
+    "input_attempt": 1,
+    "input_sizes": [280, 518],
+    "primary_size": 518,
+    "clip_count": 21,
+    "window_length": 8,
+    "targets": [13, 20, 28],
+    "reference_lag": 4,
+    "future_frames": [1, 3],
+    "reveal_stride_px": 1,
+    "occlusion_margin_m": 0.075,
+    "occlusion_margin_relative": 0.05,
+    "minimum_points_per_group": 12,
+    "fit_quantiles": [0.2, 0.8],
+    "order_seed": 32011301,
+    "bootstrap_seed": 32011303,
+    "bootstrap_repetitions": 5000,
+    "protocol": "Each target incurs one eight-RGB VDA forward. Use contiguous history through the target, or shift the same-length window by one or three indices. For each shift compare true future images to copies of the target at those same codes. Also read the last duplicate from the identical padded forward. The two reference frames always have their original source codes when read from their own slots. Both reference-frame outputs are estimated within that one window. VDA receives RGB only. TUM depth and poses preselect co-visible and previously occluded targets; the starting-frame scale anchors and their checkerboard partition are fixed before inference. Score inverse depth change against both geometry and measurements; separately score target depth where the original surface was occluded. Benchmark synchronized forward and timestamp-based waiting separately."
+  }
+}

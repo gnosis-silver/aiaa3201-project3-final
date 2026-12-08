@@ -1,0 +1,7 @@
+{
+  "stereo-border-control": {
+    "comparison_attempt": 1,
+    "range_step": 16,
+    "selection": "On each left-strip column, use the largest supported OpenCV number-of-disparities multiple of 16 that is no larger than that column. Use the original images, other SGBM settings, and the full-range reversed original matcher for the same 1 px consistency check. Report which reference disparities fall outside the smaller range. This diagnostic was added after the main real-cost comparison."
+  }
+}

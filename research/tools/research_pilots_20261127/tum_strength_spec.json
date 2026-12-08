@@ -1,0 +1,20 @@
+{
+  "tum-strength-inputs": {
+    "input_attempt": 1,
+    "cache_attempt": 1,
+    "shared_attempt": 2,
+    "primary_sequences": ["freiburg1_xyz", "freiburg1_desk", "freiburg3_structure_texture_near"],
+    "extra_sequence": "freiburg3_long_office_household",
+    "frames_per_sequence": 24,
+    "reference_range_m": [0.001, 10.0],
+    "feature_boundaries_m": [2.0, 4.0],
+    "prior_absrel_tolerance": 0.00005
+  },
+  "selection": {
+    "strengths": ["raw", "half_strength", "strict003"],
+    "ridge_penalty": 1.0,
+    "feature_scale_floor": 0.05,
+    "major_regression_absrel": 0.02,
+    "protocol": "Freeze two features as the fractions of the raw prediction crop below 2 m and at or above 4 m, without a sensor mask. On the other recordings, fit the changes in frame AbsRel for half and full strength with an unpenalized intercept and ridge penalty on standardized features. Weight recordings equally. Use training feature bounds for clipping at prediction time. Apply the least predicted loss, breaking exact ties towards weaker correction. Leave each common recording out once. Evaluate the extra office recording after fitting on the three common recordings only. Compare to fixed strengths, the best fixed action selected on training recordings, the exact expected scores of assigning the same action counts at random within a recording, and hindsight upper bounds."
+  }
+}

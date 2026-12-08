@@ -1,0 +1,14 @@
+{
+  "camera": {
+    "development_python_ids": [
+      738, 1171, 66, 218, 978, 505, 504, 150, 254, 957, 1402, 1416,
+      1327, 1265, 1380, 481, 1073, 336, 947, 996, 648, 704, 1061, 1322
+    ],
+    "sample_selection": "Prior seeded scene sampler, with all 20 pilot scene groups omitted. No held-out outcomes read before committing to the comparison.",
+    "focal_sweep_factors": [0.9, 1.1],
+    "frozen_response_exponent": 0.4324595680692225,
+    "pilot_exponent_selection": "Median log response divided by log focal ratio, using the 17 pilot images with absolute log focal ratio at least log(1.03). Frozen before opening this panel.",
+    "frozen_global_scale": 0.9592110812664032,
+    "global_scale_selection": "Median of the 20 pilot images' median observed camera-induced scale ratios, without fitting any held-out image."
+  }
+}

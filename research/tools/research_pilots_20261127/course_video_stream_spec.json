@@ -1,0 +1,10 @@
+{
+  "course-video-stream": {
+    "input_size": 280,
+    "future_frames": [0,3],
+    "window": 8,
+    "score_long_side": 448,
+    "anchor_stride": 6,
+    "alignment_limits": [0.5,2.0]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "nyu-label-weight": {
+    "budget_attempt": 1,
+    "replacement_attempt": 1,
+    "labeled_images": 24,
+    "weights": [0.0, 0.1, 0.25, 0.5, 0.75],
+    "primary_weight": 0.25,
+    "protocol": "Reuse the archived 24 distinct training scenes and the three archived image selections in each fold and draw. Each selected image supplies the same first 1024 cached labels, and each held-out image is scored at the same 4096 cached points. Redistribute a fixed fraction of the relative-error term from all points to training-reference depths of at least 4 m, averaging those points first within image then across images with far support. Keep the original scale bounds, curve knots, shape bounds, far training constraint, smoothness, and MSE coefficients. Weight 0.25 on the original selection with the curve is the primary comparison, and the rest of the grid describes the tradeoff. Report scene-equal overall and far errors, large regressions, and paired draw changes. No held-out points are used for fitting or choosing weights."
+  }
+}
