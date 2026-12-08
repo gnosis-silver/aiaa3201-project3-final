@@ -2,6 +2,7 @@
 
 - Course: AIAA3201 Project 3
 - Group: 34
+- Authors: Jiajin Liang (50026602), Zeheng Xian (50026212)
 - Public code repository:
   <https://github.com/gnosis-silver/aiaa3201-project3-final>
 - Report: [Group34_Project3_CVPR.pdf](report/Group34_Project3_CVPR.pdf)

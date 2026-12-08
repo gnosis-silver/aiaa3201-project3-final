@@ -6,7 +6,7 @@ from the internal technical report under `../../report/`.
 ## Current status
 
 - official CVPR 2026 `cvpr.sty`;
-- anonymous review mode;
+- named final mode with student IDs;
 - 6 pages total, including figures and references;
 - four main figures;
 - public GitHub URL at the end of the abstract;
@@ -41,6 +41,7 @@ AIAA3201_Group34_Project3_CVPR.pdf
 - `references.bib`: references;
 - `figures/`: vector figures.
 
-The author block is anonymous because the official CVPR review template
-requires anonymization. Replace it with the course-required author block only
-if the instructor explicitly requests named authors.
+The author block contains the course-required names and student IDs:
+
+1. Jiajin Liang, 50026602;
+2. Zeheng Xian, 50026212.

@@ -13,9 +13,12 @@ sources, lightweight evidence tables, and an optional demo clip.
 - [CVPR LaTeX source](paper/main.tex)
 - [Figure sources and captions](paper/README.md)
 
-The report is intentionally anonymous because it follows the official CVPR
-2026 review template. If the course requires named authors, the title block in
-`paper/main.tex` can be replaced before generating the final submission PDF.
+The report uses the official CVPR 2026 layout in named final mode.
+
+Authors:
+
+- Jiajin Liang, Student ID 50026602;
+- Zeheng Xian, Student ID 50026212.
 
 ## Project summary
 
