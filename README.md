@@ -10,6 +10,7 @@ sources, lightweight evidence tables, and an optional demo clip.
 ## Report
 
 - [Final CVPR-format PDF](report/Group34_Project3_CVPR.pdf)
+- [Final submission ZIP](submission/AIAA3201_Group34_Project3_Final.zip)
 - [CVPR LaTeX source](paper/main.tex)
 - [Figure sources and captions](paper/README.md)
 

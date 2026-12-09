@@ -6,6 +6,8 @@
 - Public code repository:
   <https://github.com/gnosis-silver/aiaa3201-project3-final>
 - Report: [Group34_Project3_CVPR.pdf](report/Group34_Project3_CVPR.pdf)
+- Final ZIP:
+  [AIAA3201_Group34_Project3_Final.zip](submission/AIAA3201_Group34_Project3_Final.zip)
 - Optional demo:
   [Part2B_RGB_DAv2_VDA_Comparison.mp4](demo/Part2B_RGB_DAv2_VDA_Comparison.mp4)
 - CVPR source: [paper/main.tex](paper/main.tex)
