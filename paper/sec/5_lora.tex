@@ -10,29 +10,30 @@ D_{\mathrm{Center}}=D_B\exp\!\left[\tfrac12\left(\log D_L-s-\log D_B\right)\righ
 \begin{table*}[t]
 \centering
 \small
-\caption{Cross-domain AbsRel (\%) across Base, Raw LoRA, Center-half, and Gate variants. Each Bonn row is its own frozen four-sequence, 600-frame cohort with paired baselines: raw-LoRA on 2026-11-30 and gate-blind on 2026-12-02. Gate denotes the binary benefit gate on Bonn/DIODE and v4 on ETH3D; these are distinct deployed variants. A dash indicates not evaluated in that cohort.}
+\caption{Cross-domain AbsRel (\%) across Base, Raw LoRA, Center-half, and frozen Gate variants. Each Bonn row is its own four-sequence, 600-frame cohort: raw-LoRA on 2026-11-30 and gate-blind on 2026-12-02. The Gate labels identify different frozen selectors: \texttt{v2-21} is the binary classifier with a 21-frame causal history used on Bonn/TUM, \texttt{v2-51} is the retrained binary classifier with a 51-frame history used on DIODE, and \texttt{v4} is the visual/OOD classifier in per-image mode on ETH3D. Bold marks the best point estimate in a row and does not imply statistical significance. A dash indicates not evaluated in that cohort.}
 \label{tab:lora}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Data & Base & Raw & Center & Gate \\
 \midrule
 Bonn (600, raw-LoRA cohort) & 14.096 & \textbf{8.411} & 14.021 & -- \\
-Bonn (600, gate-blind cohort) & 13.435 & \textbf{8.084} & 13.114 & 10.335 \\
-TUM desk (573) & 9.595 & 12.515 & \textbf{9.411} & -- \\
-DIODE (325) & 23.520 & 29.762 & \textbf{23.321} & 23.607 \\
-ETH3D (30) & 25.025 & \textbf{21.865} & 23.821 & 25.212 \\
+Bonn (600, gate-blind cohort) & 13.435 & \textbf{8.084} & 13.114 & 10.335 (\texttt{v2-21}) \\
+TUM desk development (573) & 9.595 & 12.515 & \textbf{9.411} & -- \\
+TUM fresh (300) & 8.647 & 11.001 & \textbf{8.553} & 8.647 (\texttt{v2-21}) \\
+DIODE (325) & 23.520 & 29.762 & \textbf{23.321} & 23.607 (\texttt{v2-51}) \\
+ETH3D (30) & 25.025 & \textbf{21.865} & 23.821 & 25.212 (\texttt{v4}) \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Table~\ref{tab:lora} compares Base, Raw LoRA, Center-half, and the deployed gate variants across five evaluation sets. Raw LoRA serves as a direct-adaptation comparator rather than an oracle upper bound, since its effect reverses direction across domains. The two Bonn cohorts are non-overlapping: the raw-LoRA cohort evaluates moving-box, person-tracking, and synchronous sequences, whereas the gate-blind cohort evaluates balloon-tracking, crowd2, kidnapping-box2, and placing-box3; both contain 150 frames per sequence, and their paired baselines cannot be interchanged. Center-half remains a fixed tradeoff rather than a safety guarantee: on the earlier Bonn cohort, it fails the frozen per-sequence regression limits despite a small mean AbsRel gain.
+Table~\ref{tab:lora} compares Base, Raw LoRA, Center-half, and the deployed gate variants across development and external evaluations. Raw LoRA serves as a direct-adaptation comparator rather than an oracle upper bound, since its effect reverses direction across domains. The two Bonn cohorts are non-overlapping: the raw-LoRA cohort evaluates moving-box, person-tracking, and synchronous sequences, whereas the gate-blind cohort evaluates balloon-tracking, crowd2, kidnapping-box2, and placing-box3. Bonn and fresh TUM use 150 evenly spaced, unique RGB-depth samples per sequence; paired baselines cannot be interchanged across cohorts. TUM desk is development evidence: 120 desk frames participated in the 399-frame early-stopping comparison, and the Center-half rule was frozen on the strict 573-pair desk manifest. Center-half therefore remains a low-risk compromise rather than an independently validated universal improvement; on the earlier Bonn cohort it fails the frozen per-sequence regression limits despite a small mean AbsRel gain.
 
 \paragraph{Independent binary-gate tests.}
 To test whether selective activation can capture Bonn gains without triggering cross-domain regressions, we evaluate the binary benefit gate on fresh sequences and independent images. On the fresh Bonn cohort, the gate lowers AbsRel from 13.435\% to 10.335\% and passes its frozen criteria, though Raw LoRA remains lower at 8.084\%. On fresh TUM, comprising two unseen sequences (\texttt{fr1/room} and \texttt{fr2/xyz}, 150 frames each), all 300 frames select Base: both Base and Gate score 8.647\% versus Raw's 11.001\%. Safety therefore passes, but Improvement fails because the required 0.1 pp gain is absent.
 
-On independent DIODE images, the gate resets to window 1 rather than applying causal video smoothing across unrelated scenes. Base AbsRel of 23.520\% worsens to 23.607\% (+0.0876 pp from unrounded scores), with LoRA activated on 38/325 images. All three per-scan safety constraints—AbsRel, RMSE, and $\delta_1$—fail, meaning each constraint is violated on at least one scan rather than every scan regressing. A separate three-expert development attempt on 1,000 frames also fails out-of-fold safety: on \texttt{tum\_fr2\_large\_no\_loop}, Raw is selected on 133/200 frames, worsening AbsRel by 3.203 pp, and the approach is rejected before blind testing.
+On independent DIODE images, the gate resets to window 1 rather than applying causal video smoothing across unrelated scenes. Base AbsRel of 23.520\% worsens to 23.607\% (+0.0876 pp from unrounded scores), with LoRA activated on 38/325 images. All three per-scan safety constraints—AbsRel, RMSE, and $\delta_1$—fail, meaning each constraint is violated on at least one scan rather than every scan regressing. A separate three-expert development attempt on 1,000 frames also fails out-of-fold safety: on \texttt{tum\_fr2\_large\_no\_loop}, Raw is selected on 133/200 frames, worsening AbsRel by 3.203 pp, and the approach is rejected before further external testing.
 
 \paragraph{Frozen ETH3D v4 test.}
-Finally, we evaluate the v4 gate on a pre-registered blind ETH3D protocol fixed prior to any model--GT scoring: three scenes, ten views each, sparse laser reference, a 0.05--10 m valid range, and no temporal smoothing. The complete protocol SHA-256, matching \texttt{ETH3D\_BLIND\_PROTOCOL.sha256}, is:
+Finally, we evaluate the v4 gate on an ETH3D protocol frozen and hashed before any model--GT scoring: three scenes, ten views each, sparse laser reference, a 0.05--10 m valid range, and no temporal smoothing. The complete protocol SHA-256, matching \texttt{ETH3D\_BLIND\_PROTOCOL.sha256}, is:
 \par\noindent\resizebox{\columnwidth}{!}{\texttt{03F11F8376872FBA1C91B400FAA7D0089D90175DA939939A6E23F3C06865C8C2}}\par
-Base and v4 obtain scene-equal AbsRel of 25.025\% and 25.212\%. Although the gate defaults to Base on 29/30 images, its single Raw selection (\texttt{office/DSC\_0242}) worsens from 8.241\% to 14.233\%, raising office AbsRel by 0.561 pp and RMSE by 0.01585 m and causing the predeclared criteria to fail. Together, Bonn success, TUM abstention, and DIODE/ETH3D failures do not establish a universally safe gate, and these consumed blind sets must not be reused to tune future versions.
+Base and v4 obtain scene-equal AbsRel of 25.025\% and 25.212\%. The aggregate ETH3D result also hides a sign reversal for Raw LoRA: it improves \texttt{pipes} from 18.296\% to 16.418\% and \texttt{meadow} from 45.890\% to 36.683\%, but degrades \texttt{office} from 10.888\% to 12.494\%. Although the gate defaults to Base on 29/30 images, its single Raw selection (\texttt{office/DSC\_0242}) worsens from 8.241\% to 14.233\%, raising office AbsRel by 0.561 pp and RMSE by 0.01585 m and causing the frozen criteria to fail. The binary gate was subsequently retrained on expanded development groups and frozen before DIODE; it is therefore a different model from the 21-frame gate used on Bonn/TUM. Together, Bonn success, TUM abstention, and DIODE/ETH3D failures do not establish a universally safe gate, and these consumed test sets must not be reused to tune future versions.

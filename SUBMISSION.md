@@ -48,7 +48,7 @@ the official local `cvpr.sty`.
 - the report PDF, `paper/AIAA3201_Group34_Project3_CVPR.pdf`, and the PDF inside
   the Canvas ZIP are byte-identical;
 - report PDF SHA-256:
-  `4D55306CD34A49066675D23A1273EF802C48304E5DE353B3F4FAB6AD0F8E70AD`;
+  `207A2BC4F363A9B257E68B720C16ECFD5B74D10154968FA0BB1027060208A4C2`;
 - the nested `depth_results.zip` is byte-identical to the standalone copy.
 
 Datasets, checkpoints, prediction caches and Python bytecode are excluded.
