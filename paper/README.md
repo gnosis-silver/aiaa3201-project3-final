@@ -7,12 +7,15 @@ from the internal technical report under `../../report/`.
 
 - official CVPR 2026 `cvpr.sty`;
 - named final mode with student IDs;
-- 6 pages total, including figures and references;
+- 9 pages total, with 7+ pages of main text and references beginning on
+  page 8;
 - four main figures;
 - public GitHub URL at the end of the abstract;
+- a Related Work section with the required literature citations;
 - no appendix.
 
-The manuscript is already below the official eight-page main-paper limit.
+The main text stays within the official eight-page limit; the remaining pages
+contain references.
 
 ## Build
 
@@ -33,6 +36,7 @@ AIAA3201_Group34_Project3_CVPR.pdf
 - `main.tex`: document entry point;
 - `sec/0_abstract.tex`: abstract and GitHub link;
 - `sec/1_intro.tex`: motivation and contributions;
+- `sec/1b_related.tex`: related work and required references;
 - `sec/2_setup.tex`: metrics and data sources;
 - `sec/3_stereo.tex`: stereo baseline and local rematching;
 - `sec/4_part3.tex`: cards and guarded edge borrowing;

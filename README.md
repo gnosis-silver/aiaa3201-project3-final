@@ -123,10 +123,10 @@ The [Canvas ZIP](submission/AIAA3201_Group34_Project3_Final.zip) contains only
 `Group34_Project3_CVPR.pdf`, `GITHUB_LINK.txt`, and `depth_results.zip`.
 Source code and research evidence are delivered through the public repository.
 
-**PDF replacement required:** the ZIP currently uses the existing PDF from
-`report/`. Recompile the corrected `paper/main.tex` on Overleaf, replace the
-report PDF and the ZIP's `Group34_Project3_CVPR.pdf` before final submission.
-See [SUBMISSION.md](SUBMISSION.md) for the exact contents and checklist.
+The report PDF, the submission copy under `paper/`, and the PDF inside the
+Canvas ZIP are built from the same final `paper/main.tex` source. The current
+9-page CVPR report has 7+ pages of main text and begins its references on page
+8. See [SUBMISSION.md](SUBMISSION.md) for the exact contents and checklist.
 
 ## Links
 

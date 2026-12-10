@@ -36,19 +36,20 @@ depth_results.zip
   README.txt
 ```
 
-## Required final PDF replacement
+## Final PDF and package verification
 
-**The current Canvas PDF is provisional:** it is copied from the existing
-`report/Group34_Project3_CVPR.pdf` and does not incorporate the corrected
-LaTeX sources from Step 1.
+The final report was compiled from `paper/main.tex` with pdfLaTeX, BibTeX, and
+the official local `cvpr.sty`.
 
-1. Upload the supplied Overleaf source ZIP as a new project.
-2. Set `main.tex` as the main document and use pdfLaTeX; recompile (Overleaf
-   runs the bibliography build automatically).
-3. Download the new PDF, review layout/references, and replace
-   `report/Group34_Project3_CVPR.pdf` and `Group34_Project3_CVPR.pdf` inside the
-   Canvas ZIP. Keep the ZIP's three-entry whitelist.
-4. Confirm the nested depth-results ZIP still matches the standalone copy.
+- 9 pages total; main text occupies 7+ pages and references begin on page 8;
+- named authors and student IDs are present;
+- the public GitHub URL is inside the abstract;
+- no appendix or placeholder/provisional text is present;
+- the report PDF, `paper/AIAA3201_Group34_Project3_CVPR.pdf`, and the PDF inside
+  the Canvas ZIP are byte-identical;
+- report PDF SHA-256:
+  `4D55306CD34A49066675D23A1273EF802C48304E5DE353B3F4FAB6AD0F8E70AD`;
+- the nested `depth_results.zip` is byte-identical to the standalone copy.
 
 Datasets, checkpoints, prediction caches and Python bytecode are excluded.
 The mandatory demo and the depth-based blur application outputs are included.
