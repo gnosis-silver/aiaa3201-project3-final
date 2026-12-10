@@ -1,15 +1,14 @@
 \section{Introduction}
 
-A single RGB image observes a scene from one position. A stereo pair, a short video, or a second depth model can provide additional evidence, but each comes with a cost: extra matching, extra inference, extra measurements, or new geometry. The key question is therefore not simply which depth model is largest, but \emph{where should limited additional evidence be spent?}
+A stereo pair, short video, second model, or sparse range query can supplement a single RGB image, but each source incurs a cost in matching, inference, or sensing. Rather than seeking a single universal depth predictor, we ask: \emph{where should limited additional evidence be spent?}
 
-We organize the study around three failure modes: global metric-scale error, local surface and ordering error, and boundary/detail error. The first two parts establish the required baselines. Part I considers calibrated stereo and asks whether native-resolution matching can be restricted to a useful subregion. Part II evaluates a monocular metric model and compares frame-wise and video relative-depth models. Part III then performs controlled experiments with four forms of additional evidence: sparse range measurements, the fine detail of a second model, a second viewpoint, and native-resolution stereo rematching.
+Addressing this question requires separating three distinct failure modes—global scale error, local surface misordering, and boundary loss—because an intervention that fixes one can leave others untouched or worsen them. Part I establishes calibrated stereo baselines and tests native-resolution local rematching. Part II evaluates monocular metric depth, scale calibration, larger inputs, and video consistency. Part III then tests sparse measurements, second-model detail, additional viewpoints, and backbone adaptation under explicit budgets and controls. Our controlled experiments yield four main findings:
 
-Our main findings are:
 \begin{itemize}
-    \item For a fixed budget of 16 range measurements, concentrated sampling is effective for a single queried point, while a distributed grid is substantially better for repairing an entire virtual card. Gains and newly introduced foreground errors must both be reported.
-    \item DepthFM supplies real edge information rather than only stronger contrast. Under equal modified positions and edge-count budgets, borrowing its detail improves iBims recall from 33.63\% to 37.86\% with nearly unchanged precision.
-    \item Native-resolution local stereo rematching recovers more within-5-cm points at 28.4\% of full-rematch cost, but carries a centimetre long-tail tradeoff.
-    \item Rank-4 LoRA learns useful cross-domain depth corrections, but exhibits domain-dependent metric-scale drift. Center-half is the fixed candidate; a risk gate fails a frozen ETH3D blind test.
+    \item Query selection depends on the target operation: threshold-near points aid individual queries, whereas a distributed 16-point grid better repairs whole virtual cards, while introducing a distinct foreground-miss risk.
+    \item Under matched-position controls, DepthFM supplies geometric detail beyond local sharpening, but incurs precision and inference costs relative to the unmodified original depth.
+    \item Local native-resolution stereo rematching preserves full-rematch inlier coverage at 28.4\% of the additional matching time, yet degrades the ETH3D long-tail error.
+    \item On NYU, post-hoc calibration mainly repairs global scale while larger inputs sharpen boundaries; meanwhile, LoRA and gating tests reveal domain-dependent gains alongside clear transfer failures.
 \end{itemize}
 
-These results support an operation-centric view of depth evaluation: an extra source of evidence must target the quantity used by the downstream task, and average improvement must be considered together with worst-case safety.
+Because aggregate improvements can conceal localized regressions, we report both average gains and the operational errors hidden beneath them.

@@ -181,7 +181,11 @@ OOD and sequence-aware training data are available.
 - `run_gate_blind_test.py`;
 - `apply_lora_gate.py`;
 - `runs/gate_oof_v2_benefit_model_20261202/gate_model.joblib`;
-- `LORA_BENEFIT_GATE_V2_REPORT.md`;
 - `LORA_BENEFIT_GATE_BLIND_REPORT.md`;
 - `LORA_GATE_TUM_BLIND_REPORT.md`;
-- `TUM_BLIND_DATA_AUDIT.md`.
+- `audit_tum_blind_data.py` (audit reproduction).
+
+The superseded v2 development report and standalone TUM audit narrative are
+excluded from this cleaned release; the final results and alignment checks
+remain in this summary and `LORA_GATE_TUM_BLIND_REPORT.md`.
+The model path above is an external experiment artifact, not a bundled file.

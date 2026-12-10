@@ -26,8 +26,10 @@ Two previously unused TUM RGB-D sequences:
 Both archives passed a complete `tar -tzf` integrity scan. They were extracted
 under the existing TUM RGB-D dataset root.
 
-The independent data audit is in `TUM_BLIND_DATA_AUDIT.md`. It found no obvious
-data corruption or RGB-depth misalignment.
+The independent data audit found no obvious data corruption or RGB-depth
+misalignment. Its alignment checks are recorded below; the audit can be
+reproduced with `audit_tum_blind_data.py`. The standalone development audit
+narrative is excluded from this cleaned release.
 
 ## Strict alignment
 

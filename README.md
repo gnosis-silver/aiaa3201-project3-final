@@ -5,7 +5,7 @@
 This repository is the cleaned public release for our project on monocular
 metric depth, stereo rematching, and video consistency. It contains the final
 CVPR-format report, the source code used for the experiments, the CVPR LaTeX
-sources, lightweight evidence tables, and an optional demo clip.
+sources, lightweight evidence tables, and the mandatory depth/application demo.
 
 ## Report
 
@@ -43,7 +43,7 @@ The principal results are:
   iBims edge recall from 33.63% to 37.86% with nearly unchanged precision.
 - Native-resolution local stereo rematching improves 5-cm inlier coverage and
   uses 28.4% of full-rematch computation, but worsens the ETH3D long tail.
-- Raw LoRA is a high-upside cross-domain upper bound. Center-half is the stable
+- Raw LoRA is a cross-domain direct-adaptation comparator. Center-half is the stable
   fixed candidate. The tested visual/OOD gate fails an independent ETH3D blind
   test.
 
@@ -51,7 +51,7 @@ The principal results are:
 
 ```text
 report/           final CVPR-format PDF
-paper/            anonymous CVPR 2026 LaTeX source and vector figures
+paper/            named CVPR 2026 LaTeX source and vector figures
 src/              Part 1/2 project package
 configs/          executable project configuration
 scripts/          Part 1 setup and run scripts
@@ -60,7 +60,7 @@ research/tools/   controlled Part 3 experiment code from the team handoff
 research/part3_lora/
                   cross-domain LoRA, Center-half, and gate code
 docs/             collaboration and Part 1 result records
-demo/             optional short video
+demo/             mandatory depth comparison and blur application outputs
 ```
 
 ## Installation
@@ -108,10 +108,25 @@ READMEs and evidence tables, including the frozen ETH3D protocol.
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for external software and
 model sources.
 
-## Optional demo
+## Mandatory Demo
 
 [Part2B_RGB_DAv2_VDA_Comparison.mp4](demo/Part2B_RGB_DAv2_VDA_Comparison.mp4)
 shows the frame-wise DAv2 and VDA comparison for the 70-frame course clip.
+The [demo guide](demo/README.md) also links all five depth-based background-blur
+application outputs. The demo is **Mandatory** and is packaged in
+[depth_results.zip](submission/depth_results.zip).
+
+## Canvas delivery
+
+**Do not submit raw code files to Canvas.**
+The [Canvas ZIP](submission/AIAA3201_Group34_Project3_Final.zip) contains only
+`Group34_Project3_CVPR.pdf`, `GITHUB_LINK.txt`, and `depth_results.zip`.
+Source code and research evidence are delivered through the public repository.
+
+**PDF replacement required:** the ZIP currently uses the existing PDF from
+`report/`. Recompile the corrected `paper/main.tex` on Overleaf, replace the
+report PDF and the ZIP's `Group34_Project3_CVPR.pdf` before final submission.
+See [SUBMISSION.md](SUBMISSION.md) for the exact contents and checklist.
 
 ## Links
 

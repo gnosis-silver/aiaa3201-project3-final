@@ -50,4 +50,18 @@ The ETH3D LoRA test is consumed blind-test data. Do not use it for threshold,
 feature, PCA, OOD, or adapter selection. See `ETH3D_GATE_BLIND_REPORT.md` and
 `evidence/eth3d/` for the frozen protocol and per-frame results.
 
-Earlier development notes are preserved in `DEVELOPMENT_HISTORY.md`.
+Superseded development reports and the rejected three-expert training script have
+been removed from this release. Their final outcomes remain in
+`LORA_BENEFIT_GATE_FINAL_SUMMARY.md`; the final report evidence and all retained
+scripts' local Python dependencies are preserved.
+
+## Final report evidence
+
+- `BONN_FRESH_LORA_REPORT.md`: raw-LoRA Bonn cohort.
+- `LORA_BENEFIT_GATE_BLIND_REPORT.md`: distinct Bonn gate-blind cohort.
+- `FR1_DESK_STRICT573_REPORT.md` and
+  `LORA_STRICT_REEVALUATION_AND_DISTANCE_BINS.md`: strict TUM and distance bins.
+- `GATE_DIODE_BLIND_REPORT.md` and `LORA_GATE_TUM_BLIND_REPORT.md`:
+  independent binary-gate tests.
+- `ETH3D_GATE_BLIND_REPORT.md` and `evidence/eth3d/`: frozen v4 blind test.
+- `LORA_BENEFIT_GATE_FINAL_SUMMARY.md`: final development and failure summary.
