@@ -1,0 +1,75 @@
+{
+  "scope": "qualitative video demo; no metric-depth ground truth",
+  "methods": [
+    "Base UniDepthV2-Small",
+    "Raw rank-4 LoRA",
+    "Center-half"
+  ],
+  "fixed_log_depth_range_m": [
+    0.1,
+    10.0
+  ],
+  "clips": [
+    {
+      "id": "bili_city_walk",
+      "source_url": "https://www.bilibili.com/video/BV1oiXHBQEGR",
+      "bvid": "BV1oiXHBQEGR",
+      "source_start": "00:11:08",
+      "frames": 120,
+      "fps": 24.0,
+      "seconds": 5.0,
+      "inference_width": 640,
+      "comparison_video": "bili_city_walk_comparison.mp4",
+      "depth_timeline": "bili_city_walk_depth_timeline.png",
+      "mean_absolute_log_depth_difference": 0.08754904583717386,
+      "median_center_log_scale": 0.0,
+      "elapsed_seconds": 40.12059710000176
+    },
+    {
+      "id": "bili_snow_night",
+      "source_url": "https://www.bilibili.com/video/BV1aY4y1M7ea",
+      "bvid": "BV1aY4y1M7ea",
+      "source_start": "00:05:00",
+      "frames": 120,
+      "fps": 24.0,
+      "seconds": 5.0,
+      "inference_width": 640,
+      "comparison_video": "bili_snow_night_comparison.mp4",
+      "depth_timeline": "bili_snow_night_depth_timeline.png",
+      "mean_absolute_log_depth_difference": 0.05381001491720478,
+      "median_center_log_scale": 0.0,
+      "elapsed_seconds": 35.33711300000141
+    },
+    {
+      "id": "bili_train_window",
+      "source_url": "https://www.bilibili.com/video/BV1U34y1Q735",
+      "bvid": "BV1U34y1Q735",
+      "source_start": "00:00:15",
+      "frames": 120,
+      "fps": 24.0,
+      "seconds": 5.0,
+      "inference_width": 640,
+      "comparison_video": "bili_train_window_comparison.mp4",
+      "depth_timeline": "bili_train_window_depth_timeline.png",
+      "mean_absolute_log_depth_difference": 0.08765933003742248,
+      "median_center_log_scale": 0.0,
+      "elapsed_seconds": 35.63162729999749
+    },
+    {
+      "id": "bili_mountain_walk",
+      "source_url": "https://www.bilibili.com/video/BV1me411A7fx",
+      "bvid": "BV1me411A7fx",
+      "source_start": "00:05:00",
+      "frames": 120,
+      "fps": 24.0,
+      "seconds": 5.0,
+      "inference_width": 640,
+      "comparison_video": "bili_mountain_walk_comparison.mp4",
+      "depth_timeline": "bili_mountain_walk_depth_timeline.png",
+      "mean_absolute_log_depth_difference": 0.0701038560985277,
+      "median_center_log_scale": -0.07591540366411209,
+      "elapsed_seconds": 35.1437772000063
+    }
+  ],
+  "suite_elapsed_seconds": 147.80414670000027
+}

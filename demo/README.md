@@ -20,3 +20,11 @@ and a fixed display range over the complete clip.
 
 These are existing application outputs copied without modification. They show
 qualitative depth-based blur, rather than new quantitative evaluation results.
+
+## Bilibili model comparison
+
+[Bilibili model comparison](bilibili_model_comparison/README.md) contains four
+five-second qualitative comparisons of original RGB, Base UniDepth, Raw
+rank-4 LoRA, and Center-half. Each clip also has a colored temporal
+depth-distribution map. These videos have no depth ground truth and must not be
+interpreted as metric-accuracy results.
